@@ -1,0 +1,221 @@
+{
+  "main": {
+    "id": "41499eb9212fb404",
+    "type": "split",
+    "children": [
+      {
+        "id": "fddc4320af84ecf4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5f53219b34657eb2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "P0-操作基础/01-翻滚与无敌帧设计.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01-翻滚与无敌帧设计"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c330955b0ae3d0a7",
+    "type": "split",
+    "children": [
+      {
+        "id": "8c865d0b119a5d55",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ceed8babfc2cc208",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "8e9f81a1aa3475d1",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "ac893040b130bad5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "8184858a1aabb7b3",
+    "type": "split",
+    "children": [
+      {
+        "id": "755fdcf88ae19a9f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff776b6eb0594a72",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "P0-操作基础/01-翻滚与无敌帧设计.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "01-翻滚与无敌帧设计 的反向链接列表"
+            }
+          },
+          {
+            "id": "6f2fbe9d4efa5d6e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "P0-操作基础/01-翻滚与无敌帧设计.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "01-翻滚与无敌帧设计 的出链列表"
+            }
+          },
+          {
+            "id": "27febb9308beec2c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "cc222bbbdf6e2058",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "468c8ece1b474218",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "P0-操作基础/01-翻滚与无敌帧设计.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "01-翻滚与无敌帧设计 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "5f53219b34657eb2",
+  "lastOpenFiles": [
+    "README.md",
+    "项目进度.md",
+    "参考/00-参考游戏速查表.md",
+    "参考/11-装备插件化系统设计方案.md",
+    "参考/10-挺进地牢Boss设计规范.md",
+    "参考/09-赛菲莉娅像素艺术规范.md",
+    "参考/08-赛菲莉娅设计参考.md",
+    "参考/07-以撒的结合设计参考.md",
+    "参考/06-挺进地牢设计参考.md",
+    "P0-操作基础/01-翻滚与无敌帧设计.md",
+    "参考/05-项目评估与架构分析.md",
+    "参考/04-AI开发工作流指南.md",
+    "参考/03-目标受众分析.md",
+    "参考/02-开发学习路线图.md",
+    "参考/01-总体架构与设计理念.md",
+    "P1-核心玩法/04-爬塔系统设计.md",
+    "P1-核心玩法/03-防具系统设计.md",
+    "P1-核心玩法/02-主动道具系统设计.md",
+    "P1-核心玩法/01-插件系统设计.md",
+    "P0-操作基础/04-弹幕模式系统设计.md",
+    "P0-操作基础/03-敌人行为扩展设计.md",
+    "P0-操作基础/02-GameFeel手感系统设计.md",
+    "参考",
+    "P1-核心玩法",
+    "P0-操作基础",
+    "项目评估与架构分析.md",
+    "AI开发工作流指南.md",
+    "Docs/设计/01-总体架构与设计理念.md",
+    "Docs/设计",
+    "Docs",
+    "设计/01-总体架构与设计理念.md",
+    "设计"
+  ]
+}

@@ -7,7 +7,7 @@
 script = ExtResource("2_myn0i")
 icon = ExtResource("1_fd2fu")
 id = "Bunny"
-max_hp = 7.0
+max_hp = 1000.0
 move_speed = 1000.0
 magic = 1000.0
 metadata/_custom_type_script = "uid://cj1i1pxmagq0k"

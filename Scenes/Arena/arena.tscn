@@ -30,7 +30,7 @@ shader_parameter/MainAlpha = 0.30000001425
 [node name="Arena" type="Node2D" unique_id=1938082295]
 script = ExtResource("1_qnyor")
 arena_cursor = ExtResource("2_0ibrr")
-levels = Array[ExtResource("3_vgng5")]([ExtResource("3_0ibrr"), null, null, null, null, null])
+levels = Array[ExtResource("3_vgng5")]([ExtResource("3_0ibrr")])
 
 [node name="Dungeon" type="Node2D" parent="." unique_id=940645309]
 
