@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bombkp6p448xf"]
+
+[ext_resource type="Texture2D" uid="uid://62erre4aea2m" path="res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png" id="1_bh2mr"]
+[ext_resource type="Script" uid="uid://bm5ooc4y3j03w" path="res://Scenes/Bullets/bullet_pistol.gd" id="1_qnlom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnlom"]
+atlas = ExtResource("1_bh2mr")
+region = Rect2(0, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0aaat"]
+atlas = ExtResource("1_bh2mr")
+region = Rect2(16, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56vyv"]
+atlas = ExtResource("1_bh2mr")
+region = Rect2(32, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hvne"]
+atlas = ExtResource("1_bh2mr")
+region = Rect2(48, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whl4o"]
+atlas = ExtResource("1_bh2mr")
+region = Rect2(64, 208, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_617cg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnlom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0aaat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56vyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hvne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whl4o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8c8ee"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="Gradient_l7qia"]
+offsets = PackedFloat32Array(0, 0.82198954)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qnlom"]
+gradient = SubResource("Gradient_l7qia")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="BulletPistol" type="Area2D" unique_id=1543906969]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_qnlom")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=307352384]
+sprite_frames = SubResource("SpriteFrames_617cg")
+autoplay = "default"
+frame_progress = 0.45056215
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1279440233]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_8c8ee")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1586592444]
+color = Color(0.538949, 0.59216255, 0.4738475, 0.50980395)
+energy = 0.25
+texture = SubResource("GradientTexture2D_qnlom")
+texture_scale = 1.3
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

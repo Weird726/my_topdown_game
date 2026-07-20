@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://bux4bdp1n2ald"]
+
+[ext_resource type="PackedScene" uid="uid://c5q4vtnhqbwpd" path="res://Scenes/Weapons/Range/weapon_range_base.tscn" id="1_wjmnm"]
+[ext_resource type="Resource" uid="uid://c6ehahe4hsj1f" path="res://Data/Weapons/weapon_pistol.tres" id="2_8v0gb"]
+[ext_resource type="Texture2D" uid="uid://cqvwy8c5l0aod" path="res://Sprites/Weapons/Tiles/tile_0001.png" id="2_cidpj"]
+
+[node name="WeaponRangePistol" unique_id=197563947 instance=ExtResource("1_wjmnm")]
+data = ExtResource("2_8v0gb")
+
+[node name="Sprite2D" parent="Pivot" parent_id_path=PackedInt32Array(278587) index="0" unique_id=852876076]
+position = Vector2(12, 0)
+texture = ExtResource("2_cidpj")
+
+[node name="FirePos" parent="Pivot" parent_id_path=PackedInt32Array(278587) index="1" unique_id=1156266487]
+position = Vector2(20, 0)

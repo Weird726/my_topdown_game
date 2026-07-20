@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://c6q8grt1l13lf"]
+
+[ext_resource type="Script" uid="uid://cgqxpemmce5o4" path="res://Scenes/Items/store_item.gd" id="1_shsl4"]
+[ext_resource type="Texture2D" uid="uid://dw8ew530rlfr" path="res://Sprites/glow4.png" id="2_iau1q"]
+[ext_resource type="Texture2D" uid="uid://0poobuecm0un" path="res://Sprites/Items/Item_White1.png" id="3_ssfw3"]
+[ext_resource type="FontFile" uid="uid://cmkei0r5t77jr" path="res://Font/Lilian.ttf" id="4_wm62w"]
+[ext_resource type="PackedScene" uid="uid://5y85fpx508mp" path="res://Scenes/UI/DescriptionPanel/description_panel.tscn" id="5_iau1q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2efre"]
+radius = 36.221542
+
+[sub_resource type="Animation" id="Animation_t3i6w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u7c8j"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.141592653589793, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jnpnb"]
+_data = {
+&"RESET": SubResource("Animation_t3i6w"),
+&"idle": SubResource("Animation_u7c8j")
+}
+
+[sub_resource type="Gradient" id="Gradient_iau1q"]
+offsets = PackedFloat32Array(0, 0.82198954)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ssfw3"]
+gradient = SubResource("Gradient_iau1q")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="StoreItem" type="Area2D" unique_id=701031966]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_shsl4")
+common_glow = Color(1, 1, 1, 1)
+rare_glow = Color(0.122413464, 0.6519009, 0.9899866, 1)
+epic_glow = Color(0.61216396, 0.34923542, 0.99019605, 1)
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=37217555]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_iau1q")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=697426281]
+texture = ExtResource("3_ssfw3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414156811]
+shape = SubResource("CircleShape2D_2efre")
+
+[node name="Price" type="RichTextLabel" parent="." unique_id=467571284]
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 3.0
+theme_override_fonts/normal_font = ExtResource("4_wm62w")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[code][img=10]Sprites/coin.png[/img][/code]50"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1203426098]
+libraries/ = SubResource("AnimationLibrary_jnpnb")
+autoplay = &"idle"
+
+[node name="DescriptionPanel" parent="." unique_id=2097331155 instance=ExtResource("5_iau1q")]
+visible = false
+offset_left = -100.0
+offset_top = -128.0
+offset_right = 100.0
+offset_bottom = -28.0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=49174867]
+color = Color(0.014989841, 0.63910884, 0.7304043, 0.50980395)
+energy = 0.25
+texture = SubResource("GradientTexture2D_ssfw3")
+texture_scale = 1.3
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

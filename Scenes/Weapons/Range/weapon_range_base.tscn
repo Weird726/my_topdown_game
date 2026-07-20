@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5q4vtnhqbwpd"]
+
+[ext_resource type="Script" uid="uid://bd210br1dlkvt" path="res://Scenes/Weapons/Range/weapon_range.gd" id="1_sekn8"]
+
+[node name="WeaponRangeBase" type="Node2D" unique_id=197563947]
+script = ExtResource("1_sekn8")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=278587]
+scale = Vector2(1.5, 1.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=852876076]
+unique_name_in_owner = true
+
+[node name="FirePos" type="Marker2D" parent="Pivot" unique_id=1156266487]
+unique_name_in_owner = true
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1166617294]
+bus = &"SFX"

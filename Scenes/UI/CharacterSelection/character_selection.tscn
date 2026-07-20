@@ -1,0 +1,204 @@
+[gd_scene load_steps=28 format=3 uid="uid://ig8s5u4ngw28"]
+
+[ext_resource type="Script" uid="uid://bflfufkkr316v" path="res://Scenes/UI/CharacterSelection/character_selection.gd" id="1_80tfl"]
+[ext_resource type="PackedScene" uid="uid://re427px57n1x" path="res://Scenes/UI/background.tscn" id="1_n66v8"]
+[ext_resource type="LabelSettings" uid="uid://d0kvunkbfknyq" path="res://Extra/font_48.tres" id="2_mmdgu"]
+[ext_resource type="Script" uid="uid://cj1i1pxmagq0k" path="res://Data/Player/player_data.gd" id="2_vojml"]
+[ext_resource type="Resource" uid="uid://ynwnxiutj68m" path="res://Data/Player/player_bunny.tres" id="3_bjn16"]
+[ext_resource type="PackedScene" uid="uid://b6evivgdww0uc" path="res://Scenes/UI/PlayerCard/player_card.tscn" id="3_wvd7e"]
+[ext_resource type="Resource" uid="uid://ti5hci2nw4n4" path="res://Data/Player/player_cat.tres" id="4_c5bnh"]
+[ext_resource type="PackedScene" uid="uid://dh82vdgo1scgv" path="res://Scenes/UI/WeaponCard/weapon_card.tscn" id="4_g551c"]
+[ext_resource type="Texture2D" uid="uid://dy8e3xkc5qdbp" path="res://Sprites/Interface/Tilemap/tilemap_packed.png" id="5_80tfl"]
+[ext_resource type="Resource" uid="uid://vxtxj8g8dnir" path="res://Data/Player/player_dog.tres" id="5_daxk4"]
+[ext_resource type="Resource" uid="uid://byn8wbqlarxvd" path="res://Data/Player/player_mouse.tres" id="6_tfq0b"]
+[ext_resource type="LabelSettings" uid="uid://dgfbvypkd4v72" path="res://Extra/font_16.tres" id="6_wc2rm"]
+[ext_resource type="Script" uid="uid://bejvnidtv6jrs" path="res://Data/Weapons/weapon_data.gd" id="7_8hxk8"]
+[ext_resource type="Resource" uid="uid://4d5cfl2u566s" path="res://Data/Weapons/weapon_ak47.tres" id="8_u0wir"]
+[ext_resource type="Resource" uid="uid://blgin3wugu23n" path="res://Data/Weapons/weapon_mac10.tres" id="9_joq81"]
+[ext_resource type="Resource" uid="uid://bli024qka8k50" path="res://Data/Weapons/weapon_mp5.tres" id="10_wqfu2"]
+[ext_resource type="Resource" uid="uid://c6ehahe4hsj1f" path="res://Data/Weapons/weapon_pistol.tres" id="11_f5sk0"]
+[ext_resource type="Resource" uid="uid://bu6cv2iwmqsex" path="res://Data/Weapons/weapon_shotgun.tres" id="12_l2dwk"]
+[ext_resource type="Resource" uid="uid://crwa3qi76l43v" path="res://Data/Weapons/weapon_sniper.tres" id="13_bw0q0"]
+[ext_resource type="Resource" uid="uid://cu56gg1a8h2ot" path="res://Data/Weapons/weapon_uzi.tres" id="14_uwpgq"]
+[ext_resource type="Resource" uid="uid://brv22iqcrq102" path="res://Data/Weapons/weapon_sword.tres" id="16_tfq0b"]
+[ext_resource type="Resource" uid="uid://bp3flt4d21uin" path="res://Data/Weapons/weapon_axe.tres" id="17_8hxk8"]
+[ext_resource type="AudioStream" uid="uid://dtxhputnlac6" path="res://Sounds/select-a.ogg" id="21_bjn16"]
+[ext_resource type="AudioStream" uid="uid://dlyw3ke5ldgn7" path="res://Sounds/button_hover.wav" id="22_c5bnh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vojml"]
+atlas = ExtResource("5_80tfl")
+region = Rect2(80, 65, 15, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgy5y"]
+atlas = ExtResource("5_80tfl")
+region = Rect2(112, 48, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puyv7"]
+atlas = ExtResource("5_80tfl")
+region = Rect2(176, 48, 48, 16)
+
+[node name="CharacterSelection" type="Control" unique_id=1444967531]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_80tfl")
+selection_cursor = SubResource("AtlasTexture_vojml")
+players = Array[ExtResource("2_vojml")]([ExtResource("3_bjn16"), ExtResource("4_c5bnh"), ExtResource("5_daxk4"), ExtResource("6_tfq0b")])
+weapons = Array[ExtResource("7_8hxk8")]([ExtResource("8_u0wir"), ExtResource("9_joq81"), ExtResource("10_wqfu2"), ExtResource("11_f5sk0"), ExtResource("12_l2dwk"), ExtResource("13_bw0q0"), ExtResource("14_uwpgq"), ExtResource("16_tfq0b"), ExtResource("17_8hxk8")])
+
+[node name="Background" parent="." unique_id=396781705 instance=ExtResource("1_n66v8")]
+layout_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=339083224]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -249.0
+offset_top = 10.0
+offset_right = 249.0
+offset_bottom = 58.0
+grow_horizontal = 2
+text = "CHARACTER SELECTION"
+label_settings = ExtResource("2_mmdgu")
+
+[node name="PlayerContainer" type="HBoxContainer" parent="." unique_id=925520739]
+custom_minimum_size = Vector2(450, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -90.0
+offset_right = 225.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PlayerCard" parent="PlayerContainer" unique_id=758486895 instance=ExtResource("3_wvd7e")]
+layout_mode = 2
+
+[node name="PlayerCard2" parent="PlayerContainer" unique_id=306013316 instance=ExtResource("3_wvd7e")]
+layout_mode = 2
+
+[node name="PlayerCard3" parent="PlayerContainer" unique_id=54133644 instance=ExtResource("3_wvd7e")]
+layout_mode = 2
+
+[node name="PlayerCard4" parent="PlayerContainer" unique_id=1119439935 instance=ExtResource("3_wvd7e")]
+layout_mode = 2
+
+[node name="WeaponContainer" type="HBoxContainer" parent="." unique_id=285186828]
+custom_minimum_size = Vector2(450, 80)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_right = 225.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="WeaponCard" parent="WeaponContainer" unique_id=1848372106 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard2" parent="WeaponContainer" unique_id=1801517330 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard3" parent="WeaponContainer" unique_id=650435351 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard4" parent="WeaponContainer" unique_id=1306860486 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard5" parent="WeaponContainer" unique_id=895753192 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard6" parent="WeaponContainer" unique_id=778662353 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="WeaponCard7" parent="WeaponContainer" unique_id=1655426849 instance=ExtResource("4_g551c")]
+layout_mode = 2
+
+[node name="Buttons" type="Control" parent="." unique_id=769559550]
+custom_minimum_size = Vector2(350, 60)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -70.0
+offset_right = 20.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PlayButton" type="TextureButton" parent="Buttons" unique_id=1803526117]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 0
+offset_left = 35.0
+offset_top = 5.0
+offset_right = 155.0
+offset_bottom = 65.0
+texture_normal = SubResource("AtlasTexture_lgy5y")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Buttons/PlayButton" unique_id=809734033]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY"
+label_settings = ExtResource("6_wc2rm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="Buttons" unique_id=797656193]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 0
+offset_left = 196.0
+offset_top = 5.0
+offset_right = 316.0
+offset_bottom = 65.0
+texture_normal = SubResource("AtlasTexture_puyv7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Buttons/BackButton" unique_id=834135906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "BACK"
+label_settings = ExtResource("6_wc2rm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UISound" type="AudioStreamPlayer" parent="." unique_id=251968057]
+stream = ExtResource("21_bjn16")
+bus = &"SFX"
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1287601141]
+stream = ExtResource("22_c5bnh")
+bus = &"SFX"
+
+[connection signal="mouse_entered" from="Buttons/PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="Buttons/BackButton" to="." method="_on_back_button_mouse_entered"]
+[connection signal="pressed" from="Buttons/BackButton" to="." method="_on_back_button_pressed"]

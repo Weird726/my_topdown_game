@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3 uid="uid://dh82vdgo1scgv"]
+
+[ext_resource type="Texture2D" uid="uid://dy8e3xkc5qdbp" path="res://Sprites/Interface/Tilemap/tilemap_packed.png" id="1_1ovoo"]
+[ext_resource type="Texture2D" uid="uid://cqvwy8c5l0aod" path="res://Sprites/Weapons/Tiles/tile_0001.png" id="2_8nxtn"]
+[ext_resource type="Script" uid="uid://bxkn77usfwcuk" path="res://Scenes/UI/WeaponCard/weapon_card.gd" id="2_o5xhw"]
+[ext_resource type="AudioStream" uid="uid://dlyw3ke5ldgn7" path="res://Sounds/button_hover.wav" id="4_o5xhw"]
+[ext_resource type="Texture2D" uid="uid://btvvlw1s6noca" path="res://Sprites/Interface/Selector.png" id="5_luq1e"]
+[ext_resource type="PackedScene" uid="uid://5y85fpx508mp" path="res://Scenes/UI/DescriptionPanel/description_panel.tscn" id="6_cq8ta"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5xhw"]
+atlas = ExtResource("1_1ovoo")
+region = Rect2(192, 0, 48, 48)
+
+[node name="WeaponCard" type="TextureButton" unique_id=1848372106]
+texture_normal = SubResource("AtlasTexture_o5xhw")
+stretch_mode = 5
+script = ExtResource("2_o5xhw")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1162597849]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_8nxtn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Selector" type="TextureRect" parent="." unique_id=1291118786]
+visible = false
+custom_minimum_size = Vector2(57, 57)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -28.5
+offset_right = 28.5
+offset_bottom = 28.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_luq1e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1813998359]
+stream = ExtResource("4_o5xhw")
+bus = &"SFX"
+
+[node name="DescriptionPanel" parent="." unique_id=2097331155 instance=ExtResource("6_cq8ta")]
+visible = false
+layout_mode = 1
+offset_left = -78.0
+offset_top = -101.0
+offset_right = 74.0
+offset_bottom = -49.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

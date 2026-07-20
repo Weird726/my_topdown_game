@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bhol6ptfmml7l"]
+
+[ext_resource type="Texture2D" uid="uid://cd7rp8icve7e7" path="res://Sprites/Items/Item_White7.png" id="1_bynfc"]
+[ext_resource type="Script" uid="uid://cnvau72f50q7w" path="res://Data/Items/item_data.gd" id="2_rqogl"]
+
+[resource]
+script = ExtResource("2_rqogl")
+icon = ExtResource("1_bynfc")
+id = "SpeedBoost"
+name = "Speed +5"
+value = 5.0
+price = 3.0
+description = "Increases max speed by 5 points."
+metadata/_custom_type_script = "uid://cnvau72f50q7w"

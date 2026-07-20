@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://c6mjna1ceptlv"]
+
+[ext_resource type="PackedScene" uid="uid://bombkp6p448xf" path="res://Scenes/Bullets/bullet_pistol.tscn" id="1_6esw7"]
+[ext_resource type="Texture2D" uid="uid://62erre4aea2m" path="res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png" id="2_mmbv4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3it3k"]
+atlas = ExtResource("2_mmbv4")
+region = Rect2(96, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rr2uy"]
+atlas = ExtResource("2_mmbv4")
+region = Rect2(112, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uocul"]
+atlas = ExtResource("2_mmbv4")
+region = Rect2(128, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sl1u"]
+atlas = ExtResource("2_mmbv4")
+region = Rect2(144, 256, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s3oii"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3it3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rr2uy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uocul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sl1u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="BulletUzi" unique_id=1543906969 instance=ExtResource("1_6esw7")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=307352384]
+sprite_frames = SubResource("SpriteFrames_s3oii")
+frame_progress = 0.58616894

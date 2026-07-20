@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbc2a3hpttuix"]
+
+[ext_resource type="Script" uid="uid://gpjo2dvdy0q6" path="res://Autoloads/transition.gd" id="1_esvv7"]
+[ext_resource type="Shader" uid="uid://5dlvmwdly1r0" path="res://transition.gdshader" id="2_h3pgc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3pgc"]
+shader = ExtResource("2_h3pgc")
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 10.0
+
+[node name="Transition" type="Node" unique_id=2006614917]
+script = ExtResource("1_esvv7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=233998000]
+
+[node name="Effect" type="ColorRect" parent="CanvasLayer" unique_id=583655344]
+unique_name_in_owner = true
+self_modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_h3pgc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

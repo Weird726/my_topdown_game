@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://bu6cv2iwmqsex"]
+
+[ext_resource type="PackedScene" uid="uid://b6txr0k568n3g" path="res://Scenes/Bullets/bullet_shotgun.tscn" id="1_eiipy"]
+[ext_resource type="Texture2D" uid="uid://bbv84wvnnbldm" path="res://Sprites/Weapons/Tiles/tile_0007.png" id="1_fuw24"]
+[ext_resource type="Script" uid="uid://bejvnidtv6jrs" path="res://Data/Weapons/weapon_data.gd" id="2_fuw24"]
+
+[resource]
+script = ExtResource("2_fuw24")
+weapon_name = "Shotgun"
+icon = ExtResource("1_fuw24")
+damage = 1.5
+cooldown = 0.7
+mana_cost = 2.0
+spread = 10.0
+bullet_speed = 260.0
+bullet_scene = ExtResource("1_eiipy")
+description = "High damage close range, spreads many pellets."
+metadata/_custom_type_script = "uid://bejvnidtv6jrs"

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://biyxm7qiu48xp"]
+
+[ext_resource type="PackedScene" uid="uid://bj3stmiu8k8cc" path="res://Scenes/Enemy/enemy_1.tscn" id="1_t4rl3"]
+[ext_resource type="Texture2D" uid="uid://cwicgfkojbqyp" path="res://Sprites/Enemies/Sprites/tile_0007.png" id="2_3oo0a"]
+[ext_resource type="Texture2D" uid="uid://b3kayyiuw6y6r" path="res://Sprites/Enemies/Sprites/tile_0006.png" id="3_sivfp"]
+[ext_resource type="Texture2D" uid="uid://b71ueposlj0wm" path="res://Sprites/Enemies/Sprites/tile_0004.png" id="4_7vfc6"]
+[ext_resource type="Texture2D" uid="uid://dd0lg5al3nqse" path="res://Sprites/Enemies/Sprites/tile_0005.png" id="5_tlrf3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ou7wb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3oo0a")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sivfp")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7vfc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_tlrf3")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[node name="Enemy2" unique_id=1343206964 instance=ExtResource("1_t4rl3")]
+dead_texture = ExtResource("2_3oo0a")
+
+[node name="AnimSprite" parent="." index="1" unique_id=925865169]
+sprite_frames = SubResource("SpriteFrames_ou7wb")
+
+[node name="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(1302093564) index="0" unique_id=1592881173]
+position = Vector2(0, -10)
+
+[node name="HealthBar" parent="." index="6" unique_id=762189601]
+offset_top = -27.333334
+offset_bottom = -23.333334

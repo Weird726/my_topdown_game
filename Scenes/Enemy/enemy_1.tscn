@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bj3stmiu8k8cc"]
+
+[ext_resource type="AudioStream" uid="uid://dmai3vjk5si8m" path="res://Sounds/enemy_hurt_1.ogg" id="1_aex4u"]
+[ext_resource type="Script" uid="uid://2bhd02ke3his" path="res://Scenes/Enemy/enemy.gd" id="1_nwq83"]
+[ext_resource type="Texture2D" uid="uid://dawvmsgg5mc6o" path="res://Sprites/Shadow.png" id="2_45oeo"]
+[ext_resource type="Texture2D" uid="uid://c4stgcaqqu7as" path="res://Sprites/Enemies/Sprites/tile_0003.png" id="3_iqetf"]
+[ext_resource type="Texture2D" uid="uid://bmi1eu80faffk" path="res://Sprites/Enemies/Sprites/tile_0002.png" id="4_scg6k"]
+[ext_resource type="Texture2D" uid="uid://cgvslb1dnigc8" path="res://Sprites/Enemies/Sprites/tile_0000.png" id="5_kdhqq"]
+[ext_resource type="Texture2D" uid="uid://d2gowyxbvkf5g" path="res://Sprites/Enemies/Sprites/tile_0001.png" id="6_vuacj"]
+[ext_resource type="PackedScene" uid="uid://67edgksddbbd" path="res://Scenes/Components/health_component.tscn" id="8_iqetf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s3oqn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_iqetf")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_scg6k")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kdhqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vuacj")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhj4b"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8m2ed"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iqetf"]
+radius = 30.066593
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scg6k"]
+bg_color = Color(0.2692775, 0, 0.05228287, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdhqq"]
+bg_color = Color(0.9781932, 0, 0.28507605, 1)
+
+[sub_resource type="Gradient" id="Gradient_iqetf"]
+offsets = PackedFloat32Array(0, 0.82198954)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scg6k"]
+gradient = SubResource("Gradient_iqetf")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Enemy1" type="CharacterBody2D" unique_id=1343206964]
+scale = Vector2(1.5, 1.5)
+collision_layer = 4
+script = ExtResource("1_nwq83")
+dead_texture = ExtResource("3_iqetf")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=893674442]
+self_modulate = Color(1, 1, 1, 0.7058824)
+scale = Vector2(1.5, 1)
+texture = ExtResource("2_45oeo")
+
+[node name="AnimSprite" type="AnimatedSprite2D" parent="." unique_id=925865169]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_s3oqn")
+animation = &"hurt"
+autoplay = "move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130738079]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_bhj4b")
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=1302093564]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1592881173]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_8m2ed")
+
+[node name="EnemyDetector" type="Area2D" parent="." unique_id=933689051]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetector" unique_id=945095562]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_iqetf")
+debug_color = Color(0.9529412, 0, 0.5686275, 0.15686275)
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=659103834]
+stream = ExtResource("1_aex4u")
+bus = &"SFX"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=762189601]
+custom_minimum_size = Vector2(20, 2)
+offset_left = -10.0
+offset_top = -21.0
+offset_right = 10.0
+offset_bottom = -17.0
+theme_override_styles/background = SubResource("StyleBoxFlat_scg6k")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kdhqq")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="HealthComponent" parent="." unique_id=1027223520 instance=ExtResource("8_iqetf")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1805953091]
+color = Color(0.9999997, 0.23463911, 0.2661055, 0.50980395)
+energy = 0.25
+texture = SubResource("GradientTexture2D_scg6k")
+texture_scale = 1.3
+
+[connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="on_unit_damaged" from="HealthComponent" to="." method="_on_health_component_on_unit_damaged"]
+[connection signal="on_unit_dead" from="HealthComponent" to="." method="_on_health_component_on_unit_dead"]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://b21rtqah8vvd"]
+
+[ext_resource type="PackedScene" uid="uid://bptp81qu62lry" path="res://Scenes/Weapons/Melee/weapon_melee_sword.tscn" id="1_7gg0w"]
+[ext_resource type="Resource" uid="uid://bp3flt4d21uin" path="res://Data/Weapons/weapon_axe.tres" id="2_4gqui"]
+[ext_resource type="Texture2D" uid="uid://hm683tll4af4" path="res://Sprites/Weapons/Tiles/tile_0009.png" id="2_gnduc"]
+
+[node name="WeaponMeleeAxe" unique_id=2018604725 instance=ExtResource("1_7gg0w")]
+data = ExtResource("2_4gqui")
+
+[node name="Sprite2D" parent="Pivot" parent_id_path=PackedInt32Array(1029471277) index="0" unique_id=2025832245]
+texture = ExtResource("2_gnduc")

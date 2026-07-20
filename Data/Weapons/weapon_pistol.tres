@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://c6ehahe4hsj1f"]
+
+[ext_resource type="Script" uid="uid://bejvnidtv6jrs" path="res://Data/Weapons/weapon_data.gd" id="1_5v7y6"]
+[ext_resource type="PackedScene" uid="uid://bombkp6p448xf" path="res://Scenes/Bullets/bullet_pistol.tscn" id="1_5vwyi"]
+[ext_resource type="Texture2D" uid="uid://cqvwy8c5l0aod" path="res://Sprites/Weapons/Tiles/tile_0001.png" id="1_qufyp"]
+
+[resource]
+script = ExtResource("1_5v7y6")
+weapon_name = "Pistol"
+icon = ExtResource("1_qufyp")
+damage = 1.4
+cooldown = 0.35
+mana_cost = 1.0
+spread = 5.0
+bullet_speed = 250.0
+bullet_scene = ExtResource("1_5vwyi")
+description = "Basic sidearm, cheap and reliable, medium accuracy."
+metadata/_custom_type_script = "uid://bejvnidtv6jrs"

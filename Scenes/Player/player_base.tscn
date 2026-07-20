@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cl5w52buuny68"]
+
+[ext_resource type="Script" uid="uid://lfehe7iqk626" path="res://Scenes/Player/player.gd" id="1_jfsk2"]
+[ext_resource type="Texture2D" uid="uid://dawvmsgg5mc6o" path="res://Sprites/Shadow.png" id="2_kxl1r"]
+[ext_resource type="PackedScene" uid="uid://67edgksddbbd" path="res://Scenes/Components/health_component.tscn" id="3_isex5"]
+[ext_resource type="PackedScene" uid="uid://4fwolrujdsuq" path="res://Scenes/Weapons/weapon_controller.tscn" id="4_l7qia"]
+
+[sub_resource type="Gradient" id="Gradient_l7qia"]
+offsets = PackedFloat32Array(0, 0.82198954)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kpr8i"]
+gradient = SubResource("Gradient_l7qia")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PlayerBase" type="CharacterBody2D" unique_id=476426118]
+collision_layer = 2
+script = ExtResource("1_jfsk2")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=200264384]
+scale = Vector2(1.25, 1.25)
+
+[node name="Shadow" type="Sprite2D" parent="Visuals" unique_id=117769591]
+scale = Vector2(1.3, 1)
+texture = ExtResource("2_kxl1r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals" unique_id=2118808418]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295977507]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1720277249]
+
+[node name="HealthComponent" parent="." unique_id=1027223520 instance=ExtResource("3_isex5")]
+
+[node name="WeaponController" parent="." unique_id=226726810 instance=ExtResource("4_l7qia")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2002213114]
+color = Color(1, 1, 1, 0.50980395)
+energy = 0.3
+texture = SubResource("GradientTexture2D_kpr8i")
+texture_scale = 1.5
+
+[connection signal="on_unit_damaged" from="HealthComponent" to="." method="_on_health_component_on_unit_damaged"]
+[connection signal="on_unit_dead" from="HealthComponent" to="." method="_on_health_component_on_unit_dead"]
+[connection signal="on_unit_healed" from="HealthComponent" to="." method="_on_health_component_on_unit_healed"]

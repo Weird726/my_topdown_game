@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://57rudljikn4f"]
+
+[ext_resource type="PackedScene" uid="uid://c5q4vtnhqbwpd" path="res://Scenes/Weapons/Range/weapon_range_base.tscn" id="1_3ud4i"]
+[ext_resource type="Texture2D" uid="uid://d0unfm6gf7rj5" path="res://Sprites/Weapons/Tiles/tile_0004.png" id="2_fg738"]
+
+[node name="WeaponRangeMP5" unique_id=197563947 instance=ExtResource("1_3ud4i")]
+
+[node name="Sprite2D" parent="Pivot" parent_id_path=PackedInt32Array(278587) index="0" unique_id=852876076]
+position = Vector2(12, 0)
+texture = ExtResource("2_fg738")
+
+[node name="Marker2D" parent="Pivot" parent_id_path=PackedInt32Array(278587) index="1" unique_id=1156266487]
+position = Vector2(23.333334, -2)

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://67edgksddbbd"]
+
+[ext_resource type="Script" uid="uid://bh0caody8mljb" path="res://Scenes/Components/health_component.gd" id="1_dgvmk"]
+
+[node name="HealthComponent" type="Node2D" unique_id=1027223520]
+script = ExtResource("1_dgvmk")

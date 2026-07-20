@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://3u83op7lssxo"]
+
+[ext_resource type="PackedScene" uid="uid://bj3stmiu8k8cc" path="res://Scenes/Enemy/enemy_1.tscn" id="1_oqcrg"]
+[ext_resource type="Texture2D" uid="uid://dt305ttjc2qw7" path="res://Sprites/Enemies/Sprites/tile_0015.png" id="2_5c6f1"]
+[ext_resource type="Resource" uid="uid://1puy5hglgufk" path="res://Data/Weapons/Enemy/enemy_pistol.tres" id="2_aw1f6"]
+[ext_resource type="Texture2D" uid="uid://xo043uc37wpm" path="res://Sprites/Enemies/Sprites/tile_0014.png" id="3_aw1f6"]
+[ext_resource type="Texture2D" uid="uid://cijt4b5liatug" path="res://Sprites/Enemies/Sprites/tile_0012.png" id="4_ul4wm"]
+[ext_resource type="Texture2D" uid="uid://dlawjfchfn4so" path="res://Sprites/Enemies/Sprites/tile_0013.png" id="5_8jaht"]
+[ext_resource type="PackedScene" uid="uid://4fwolrujdsuq" path="res://Scenes/Weapons/weapon_controller.tscn" id="6_5c6f1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ukm2e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5c6f1")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_aw1f6")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ul4wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8jaht")
+}],
+"loop": true,
+"name": &"move",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltq7f"]
+size = Vector2(16, 18)
+
+[node name="Enemy4" unique_id=1343206964 instance=ExtResource("1_oqcrg")]
+enemy_type = "Weapon"
+dead_texture = ExtResource("2_5c6f1")
+weapon = ExtResource("2_aw1f6")
+
+[node name="AnimSprite" parent="." index="1" unique_id=925865169]
+sprite_frames = SubResource("SpriteFrames_ukm2e")
+
+[node name="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(1302093564) index="0" unique_id=1592881173]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_ltq7f")
+
+[node name="HealthBar" parent="." index="6" unique_id=762189601]
+offset_top = -26.666668
+offset_bottom = -22.666668
+
+[node name="WeaponController" parent="." index="8" unique_id=226726810 instance=ExtResource("6_5c6f1")]
