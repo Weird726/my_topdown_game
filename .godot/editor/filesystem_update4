@@ -1,6 +1,7 @@
-res://Scenes/Arena/arena.tscn
+res://Scenes/Extra/portal.tscn
 res://transition.gdshader
 res://Shaders/hit.gdshader
+res://Data/Player/player_bunny.tres
 res://Extra/level_01_tileset.tres
 res://Data/Level/level_01.tres
 res://Shaders/vignette.gdshader
