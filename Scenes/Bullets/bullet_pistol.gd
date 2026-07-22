@@ -8,6 +8,8 @@
 extends Area2D
 class_name Bullet
 
+const ENEMY_HIT_CFG = preload("res://Data/GameFeel/enemy_hit.tres")
+
 ## 武器数据引用，包含伤害、速度等参数
 var data: WeaponData
 
@@ -29,8 +31,8 @@ func _on_body_entered(body: Node2D) -> void:
 		Global.create_damage_text(data.damage, body.global_position)
 		body.health_component.take_damage(data.damage)
 		if body is Enemy:
-			Global.trigger_shake()
-			Global.trigger_hitstop()
+			Global.trigger_shake(ENEMY_HIT_CFG.shake_intensity, ENEMY_HIT_CFG.shake_duration)
+			Global.trigger_hitstop(ENEMY_HIT_CFG.hitstop_duration)
 	elif body is Chest:
 		body.queue_free()
 	# 子弹碰撞后立即销毁

@@ -20,12 +20,13 @@ func _process(delta: float) -> void:
 
 ## 使用远程武器：在枪口位置生成子弹并设置方向和散射
 func use_weapon() -> void:
-	var bullet: Bullet = data.bullet_scene.instantiate()
-	bullet.setup(data)  # 设置武器数据（伤害、速度等）
-	bullet.global_position = fire_pos.global_position  # 子弹从枪口生成
-	# 子弹方向 = 武器旋转角度 + 随机散射
-	bullet.global_rotation = pivot.global_rotation + deg_to_rad(randf_range(-data.spread, data.spread))
-	get_tree().root.add_child(bullet)
+	for i in data.projectiles_count:
+		var bullet: Bullet = data.bullet_scene.instantiate()
+		bullet.setup(data)  # 设置武器数据（伤害、速度等）
+		bullet.global_position = fire_pos.global_position  # 子弹从枪口生成
+		# 子弹方向 = 武器旋转角度 + 随机散射
+		bullet.global_rotation = pivot.global_rotation + deg_to_rad(randf_range(-data.spread, data.spread))
+		get_tree().root.add_child(bullet)
 
 ## 旋转武器精灵：根据鼠标位置计算方向，并处理精灵翻转
 func rotate_weapon() -> void:

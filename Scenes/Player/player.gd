@@ -6,6 +6,9 @@ class_name Player
 
 @export var data: PlayerData
 
+const DASH_CFG = preload("res://Data/GameFeel/player_dash.tres")
+const HURT_CFG = preload("res://Data/GameFeel/player_hurt.tres")
+
 @onready var visuals: Node2D = $Visuals                          ## 视觉节点（用于翻转朝向）
 @onready var anim_sprite: AnimatedSprite2D = %AnimatedSprite2D  ## 动画精灵
 @onready var health_component: HealthComponent = $HealthComponent  ## 生命值组件
@@ -24,10 +27,6 @@ var cooldown: float
 var is_dashing := false
 ## 冲刺时锁定的方向（中途不会变）
 var dash_direction: Vector2
-## 冲刺速度
-var dash_speed := 600.0
-## 冲刺时长（秒）
-var dash_duration := 0.15
 ## 冲刺计时器
 var dash_timer: Timer
 ## 记录原始碰撞层，冲刺恢复时还原
@@ -71,7 +70,7 @@ func _process(delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	# 冲刺移动（不受 can_move 影响）
 	if is_dashing:
-		velocity = dash_direction * dash_speed
+		velocity = dash_direction * DASH_CFG.dash_speed
 		move_and_slide()
 		return
 
@@ -112,7 +111,7 @@ func _input(event: InputEvent) -> void:
 		collision_layer = 0                           # 移出碰撞层，子弹直接穿过
 		dash_direction = direction if direction != Vector2.ZERO else Vector2.RIGHT
 		anim_sprite.play("move")                      # 无冲刺素材，临时复用移动动画
-		dash_timer.start(dash_duration)
+		dash_timer.start(DASH_CFG.dash_duration)
 
 
 ## 冲刺结束回调
@@ -123,7 +122,7 @@ func _on_dash_timer_timeout() -> void:
 
 
 func _on_health_component_on_unit_damaged(amount: float) -> void:
-	Global.trigger_shake(6.0, 0.25)
+	Global.trigger_shake(HURT_CFG.shake_intensity, HURT_CFG.shake_duration)
 	EventBus.on_player_health_updated.emit(health_component.current_health, data.max_hp)
 
 

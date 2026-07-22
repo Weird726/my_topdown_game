@@ -22,6 +22,8 @@ class_name WeaponData
 @export var spread: float
 ## 子弹飞行速度（像素/秒）
 @export var bullet_speed: float
+## 每次射击发射的子弹数量（散弹/连射用）
+@export var projectiles_count: int = 1
 ## 子弹场景，用于实例化发射的子弹节点
 @export var bullet_scene: PackedScene
 ## 武器详细描述文本

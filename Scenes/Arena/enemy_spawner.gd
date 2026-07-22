@@ -47,7 +47,14 @@ func spawn_enemies(data: LevelData, room: LevelRoom) -> void:
 		var random_scene = data.enemy_scenes.pick_random()
 		var enemy: Enemy = random_scene.instantiate()
 		get_parent().add_child(enemy)
-		enemy.parent_room = arena.current_room  # 记录所属房间（用于武器型敌人移动）
+		
+		# 如敌人有武器控制器且关卡配置了武器池，随机分配武器
+		if enemy.weapon_controller and not data.walker_weapons.is_empty():
+			var random_weapon = data.walker_weapons.pick_random()
+			enemy.weapon = random_weapon
+			enemy.weapon_controller.equip_weapon(random_weapon)
+		
+		enemy.parent_room = arena.current_room  # 记录所属房间
 		enemy.global_position = spawn_global_pos
 		enemies.append(enemy)
 

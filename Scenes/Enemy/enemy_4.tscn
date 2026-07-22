@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://3u83op7lssxo"]
+[gd_scene format=3 uid="uid://4lwysolh448r"]
 
 [ext_resource type="PackedScene" uid="uid://bj3stmiu8k8cc" path="res://Scenes/Enemy/enemy_1.tscn" id="1_oqcrg"]
 [ext_resource type="Texture2D" uid="uid://dt305ttjc2qw7" path="res://Sprites/Enemies/Sprites/tile_0015.png" id="2_5c6f1"]
@@ -14,7 +14,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_5c6f1")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 5.0
 }, {
@@ -22,7 +22,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_aw1f6")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -33,7 +33,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_8jaht")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move",
 "speed": 10.0
 }]
@@ -42,7 +42,7 @@ animations = [{
 size = Vector2(16, 18)
 
 [node name="Enemy4" unique_id=1343206964 instance=ExtResource("1_oqcrg")]
-enemy_type = "Weapon"
+enemy_type = "Walker"
 dead_texture = ExtResource("2_5c6f1")
 weapon = ExtResource("2_aw1f6")
 

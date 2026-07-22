@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bgx5542ieqt5t"]
+
+[ext_resource type="PackedScene" uid="uid://bj3stmiu8k8cc" path="res://Scenes/Enemy/enemy_1.tscn" id="1_lh145"]
+[ext_resource type="Texture2D" uid="uid://vasb2ne13fd0" path="res://Sprites/Enemies/Sprites/tile_0011.png" id="2_f7xyl"]
+[ext_resource type="Resource" uid="uid://dbbaa7vecxo" path="res://Data/Weapons/Enemy/enemy_shotgun.tres" id="3_ai572"]
+[ext_resource type="Texture2D" uid="uid://b0f87t2su3byt" path="res://Sprites/Enemies/Sprites/tile_0010.png" id="4_0tl57"]
+[ext_resource type="Texture2D" uid="uid://cs16bhrafjd28" path="res://Sprites/Enemies/Sprites/tile_0008.png" id="5_rvrhl"]
+[ext_resource type="Texture2D" uid="uid://dotdkqrc8qv7q" path="res://Sprites/Enemies/Sprites/tile_0009.png" id="6_sos65"]
+[ext_resource type="PackedScene" uid="uid://4fwolrujdsuq" path="res://Scenes/Weapons/weapon_controller.tscn" id="7_bbrkh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_av7vm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f7xyl")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0tl57")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_rvrhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sos65")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 10.0
+}]
+
+[node name="Enemy3" unique_id=1343206964 instance=ExtResource("1_lh145")]
+enemy_type = "Walker"
+dead_texture = ExtResource("2_f7xyl")
+weapon = ExtResource("3_ai572")
+
+[node name="AnimSprite" parent="." index="1" unique_id=925865169]
+sprite_frames = SubResource("SpriteFrames_av7vm")
+
+[node name="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(1302093564) index="0" unique_id=1592881173]
+position = Vector2(0, -7)
+
+[node name="WeaponController" parent="." index="8" unique_id=226726810 instance=ExtResource("7_bbrkh")]

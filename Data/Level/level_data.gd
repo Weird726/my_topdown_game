@@ -32,6 +32,8 @@ class_name LevelData
 @export var props: Array[PackedScene]
 ## 可选敌人场景列表，生成敌人时随机选取
 @export var enemy_scenes: Array[PackedScene]
+## Walker 类型敌人的可选武器池，生成时随机分配
+@export var walker_weapons: Array[WeaponData]
 ## 商店物品配置列表，包含物品数据和出现概率权重
 @export var store_data: Array[LevelStoreData]
 
