@@ -67,11 +67,13 @@ func _ready() -> void:
 
 ## 根据当前选中的角色数据，返回对应的玩家 PackedScene
 func get_player() -> PackedScene:
-	return all_players[selected_player.id]
+	if not selected_player: return null
+	return all_players.get(selected_player.id)
 
 ## 根据当前选中的武器数据，返回对应的武器 PackedScene
 func get_weapon() -> PackedScene:
-	return all_weapons[selected_weapon.weapon_name]
+	if not selected_weapon: return null
+	return all_weapons.get(selected_weapon.weapon_name)
 
 ## 在指定位置创建爆炸特效，并添加到场景树根节点
 func create_explosion(pos: Vector2) -> void:
@@ -120,3 +122,37 @@ func load_data() -> void:
 	file.close()
 	
 	settings = data
+
+
+## 触发屏幕震动：随机偏移 Camera2D.offset，强度随时间衰减
+func trigger_shake(intensity: float = 4.0, duration: float = 0.2) -> void:
+	if not player_ref: return
+	var camera: Camera2D = player_ref.get_node("Camera2D")
+	if not camera: return
+	
+	var tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_method(_apply_shake.bind(camera, intensity), 1.0, 0.0, duration)
+	tween.tween_callback(_reset_shake.bind(camera))
+
+
+## Tween 每帧回调：计算随机偏移 × 衰减因子
+func _apply_shake(f: float, camera: Camera2D, intensity: float) -> void:
+	camera.offset = Vector2(
+		randf_range(-intensity, intensity) * f,
+		randf_range(-intensity, intensity) * f
+	)
+
+
+## Tween 结束回调：恢复镜头位置
+func _reset_shake(camera: Camera2D) -> void:
+	camera.offset = Vector2.ZERO
+
+
+## 触发顿帧（Hitstop）：暂停 Engine.time_scale 几帧后恢复
+func trigger_hitstop(duration: float = 0.05) -> void:
+	Engine.time_scale = 0.0
+	var start := Time.get_ticks_usec()
+	while Time.get_ticks_usec() - start < duration * 1_000_000:
+		await get_tree().process_frame
+	Engine.time_scale = 1.0

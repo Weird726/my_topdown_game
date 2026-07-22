@@ -36,21 +36,29 @@ func setup(item_data: ItemData) -> void:
 ## 购买物品：检查金币是否足够，根据物品 ID 执行对应效果
 func buy_item() -> void:
 	if not data: return
-	if Global.coins < data.price: return  # 金币不足，无法购买
+	if Global.coins < data.price: return
+	print("=== 购买 %s（价格 %d）===" % [data.id, data.price])
 	
-	# 根据物品类型执行不同效果
 	match data.id:
-		"Potion":      # 治疗药水：恢复生命值
+		"Potion":
+			var old_hp = Global.player_ref.health_component.current_health
 			Global.player_ref.health_component.heal(data.value)
-		"Mana":        # 法力药水：增加当前法力值
+			print("治疗: %d → %d（恢复 %d）" % [old_hp, Global.player_ref.health_component.current_health, data.value])
+		"Mana":
+			var old_mana = Global.player_ref.current_mana
 			Global.player_ref.current_mana += data.value
-		"ManaBoost":   # 法力增强：永久增加最大法力值
+			print("法力: %d → %d（+%d）" % [old_mana, Global.player_ref.current_mana, data.value])
+		"ManaBoost":
+			var old_magic = Global.player_ref.data.magic
 			Global.player_ref.data.magic += data.value
-		"SpeedBoost":  # 速度增强：永久增加移动速度
+			print("最大法力: %d → %d（+%d）" % [old_magic, Global.player_ref.data.magic, data.value])
+		"SpeedBoost":
+			var old_speed = Global.player_ref.data.move_speed
 			Global.player_ref.data.move_speed += data.value
+			print("移速: %d → %d（+%d）" % [old_speed, Global.player_ref.data.move_speed, data.value])
 	
-	# 扣除金币并销毁物品节点
 	Global.coins -= data.price
+	print("金币: %d → %d" % [Global.coins + data.price, Global.coins])
 	queue_free()
 
 ## 输入处理：玩家在可购买范围内按确认键时购买

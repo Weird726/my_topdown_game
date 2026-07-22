@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_cxprn")
 }],
-"loop": false,
+"loop": 0,
 "name": &"dead",
 "speed": 5.0
 }, {
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_q0gcw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -32,7 +32,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_yajxs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move",
 "speed": 12.0
 }]
@@ -42,6 +42,7 @@ radius = 8.0
 
 [node name="PlayerCat" unique_id=476426118 instance=ExtResource("1_dmoky")]
 data = ExtResource("2_q0gcw")
+metadata/_edit_horizontal_guides_ = [-51.0]
 
 [node name="AnimatedSprite2D" parent="Visuals" parent_id_path=PackedInt32Array(200264384) index="1" unique_id=2118808418]
 position = Vector2(0, -12)

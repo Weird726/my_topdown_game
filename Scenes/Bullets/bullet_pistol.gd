@@ -25,10 +25,13 @@ func _on_body_entered(body: Node2D) -> void:
 	# 创建爆炸特效
 	Global.create_explosion(global_position)
 	
-	# 对敌人或玩家造成伤害
 	if body is Enemy or body is Player:
 		Global.create_damage_text(data.damage, body.global_position)
 		body.health_component.take_damage(data.damage)
-	
+		if body is Enemy:
+			Global.trigger_shake()
+			Global.trigger_hitstop()
+	elif body is Chest:
+		body.queue_free()
 	# 子弹碰撞后立即销毁
 	queue_free()

@@ -148,7 +148,7 @@ func enemy_dead() -> void:
 ## 追击型敌人碰到玩家时：对玩家造成碰撞伤害并自杀
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	body.health_component.take_damage(collision_damage)
-	enemy_dead()
+	#enemy_dead()
 
 ## 受伤回调：更新血量条、播放受击闪白动画
 func _on_health_component_on_unit_damaged(amount: float) -> void:

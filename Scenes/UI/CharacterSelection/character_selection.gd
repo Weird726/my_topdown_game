@@ -55,7 +55,8 @@ func load_selection_items() -> void:
 ## “开始”按钮回调：确认选择后转场到竞技场
 ## 必须同时选择了角色和武器才能开始
 func _on_play_button_pressed() -> void:
-	if not Global.selected_player and not Global.selected_weapon:
+	# 角色或武器未选择时禁止开始
+	if not Global.selected_player or not Global.selected_weapon:
 		return
 	
 	ui_sound.play()

@@ -18,6 +18,8 @@ signal on_unit_dead
 var current_health: float
 ## 最大生命值
 var max_health: float
+## 无敌状态
+var invulnerable: bool
 
 ## 初始化生命值，将当前值和最大值都设为指定值
 func init_health(value: float) -> void:
@@ -26,12 +28,13 @@ func init_health(value: float) -> void:
 
 ## 受到伤害，减少生命值；若生命值归零则触发死亡
 func take_damage(value: float) -> void:
-	if current_health > 0:
-		current_health -= value
-		on_unit_damaged.emit(value)
+	if invulnerable or current_health <= 0:
+		return
+	current_health -= value
+	on_unit_damaged.emit(value)
 		
-		if current_health <= 0:
-			die()
+	if current_health <= 0:
+		die()
 
 ## 死亡处理：将生命值设为 0 并发射死亡信号
 func die() -> void:

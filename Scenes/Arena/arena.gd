@@ -242,6 +242,8 @@ func find_farthest_room() -> Vector2i:
 
 ## 根据玩家选择的角色/武器生成玩家实例，放置在起始房间
 func load_game_selection() -> void:
+	if not Global.selected_player or not Global.selected_weapon:
+		return
 	player = Global.get_player().instantiate()
 	var first_room: LevelRoom = grid[Vector2i.ZERO]
 	var spawn_pos: Marker2D = first_room.player_spawn_pos
@@ -312,6 +314,7 @@ func _on_portal_reached() -> void:
 			# 所有关卡已通关，返回主菜单
 			print("No more levels")
 			Transition.transition_to("res://Scenes/UI/main_menu.tscn")
+			return
 	
 	# 播放淡入转场，然后显示关卡标题
 	await Transition.show_transition_out().finished
