@@ -249,7 +249,7 @@ func load_game_selection() -> void:
 	var spawn_pos: Marker2D = first_room.player_spawn_pos
 	add_child(player)
 	player.global_position = spawn_pos.global_position
-	player.weapon_controller.equip_weapon(Global.selected_weapon)  # 装备选中的武器
+	player.weapon_controller.setup_from_data([Global.selected_weapon])  # 用选中的武器初始化槽位
 	Global.player_ref = player  # 更新全局玩家引用
 
 ## 根据房间实例反查其在网格中的坐标

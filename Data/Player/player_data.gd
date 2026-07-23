@@ -17,3 +17,5 @@ class_name PlayerData
 @export var move_speed := 200.0
 ## 角色最大法力值（同时也是法力恢复上限）
 @export var magic := 1.0
+## 角色初始携带的武器列表（武器切换的槽位来源）
+@export var weapons: Array[WeaponData]

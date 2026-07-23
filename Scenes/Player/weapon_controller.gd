@@ -12,6 +12,24 @@ var currrent_weapon: Weapon
 ## 武器瞄准的目标位置（通常为鼠标位置或玩家位置）
 var target_pos: Vector2
 
+## 武器槽位数组
+var weapon_slots: Array[WeaponData]
+## 当前武器在槽位中的索引
+var current_index: int = 0
+## 最大武器携带数
+@export var max_slots := 4
+
+## 切换武器时发射，携带新武器的索引
+signal weapon_changed(index: int)
+
+## 初始配置：从武器数据列表填入槽位，装备第 0 把
+func setup_from_data(weapon_data_list: Array[WeaponData]) -> void:
+	weapon_slots = weapon_data_list.duplicate()
+	if weapon_slots.is_empty():
+		return
+	current_index = 0
+	equip_weapon(weapon_slots[0])
+
 ## 装备指定武器：根据武器数据实例化场景并添加为子节点
 func equip_weapon(data: WeaponData) -> void:
 	var weapon_scene = Global.all_weapons[data.weapon_name]
@@ -20,6 +38,39 @@ func equip_weapon(data: WeaponData) -> void:
 	currrent_weapon = weapon
 	currrent_weapon.data = data
 	add_child(weapon)
+
+## 切换到指定索引的武器
+func switch_to(index: int) -> void:
+	if index < 0 or index >= weapon_slots.size():
+		return
+	if index == current_index:
+		return
+	current_index = index
+	if currrent_weapon:
+		currrent_weapon.queue_free()
+	equip_weapon(weapon_slots[current_index])
+	weapon_changed.emit(current_index)
+
+## 切换到下一把（循环）
+func switch_next() -> void:
+	if weapon_slots.is_empty():
+		return
+	var new_index = (current_index + 1) % weapon_slots.size()
+	switch_to(new_index)
+
+## 切换到上一把（循环）
+func switch_prev() -> void:
+	if weapon_slots.is_empty():
+		return
+	var new_index = (current_index - 1 + weapon_slots.size()) % weapon_slots.size()
+	switch_to(new_index)
+
+## 向槽位添加新武器（购买/拾取），槽满返回 false
+func add_weapon(data: WeaponData) -> bool:
+	if weapon_slots.size() >= max_slots:
+		return false
+	weapon_slots.append(data)
+	return true
 
 ## 旋转武器使其瞄准目标位置
 func rotate_weapon() -> void:

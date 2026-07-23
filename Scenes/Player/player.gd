@@ -121,6 +121,14 @@ func _input(event: InputEvent) -> void:
 		anim_sprite.play("move")                      # 无冲刺素材，临时复用移动动画
 		dash_timer.start(DASH_CFG.dash_duration)
 
+	# 武器切换
+	if event.is_action_pressed("switch_weapon"):
+		weapon_controller.switch_next()
+		cooldown = 0   # 切换重置冷却，避免切到新枪还要等
+	if event.is_action_pressed("switch_weapon_prev"):
+		weapon_controller.switch_prev()
+		cooldown = 0
+
 
 ## 冲刺结束回调
 func _on_dash_timer_timeout() -> void:

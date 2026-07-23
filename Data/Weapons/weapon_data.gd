@@ -28,3 +28,7 @@ class_name WeaponData
 @export var bullet_scene: PackedScene
 ## 武器详细描述文本
 @export_multiline var description: String
+## 最大弹药数（-1 = 无限弹药）
+@export var max_ammo := -1
+## 当前弹药数（仅 max_ammo > 0 时有效）
+var current_ammo: int
