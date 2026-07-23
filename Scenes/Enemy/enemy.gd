@@ -141,10 +141,11 @@ func enemy_dead() -> void:
 
 ## 追击型敌人碰到玩家时：对玩家造成碰撞伤害并自杀
 func _on_player_detector_body_entered(body: Node2D) -> void:
-	body.health_component.take_damage(collision_damage)
+	var hit_dir = (body.global_position - global_position).normalized()
+	body.health_component.take_damage(collision_damage, hit_dir)
 
 ## 受伤回调：更新血量条、播放受击闪白动画
-func _on_health_component_on_unit_damaged(amount: float) -> void:
+func _on_health_component_on_unit_damaged(amount: float, _direction: Vector2) -> void:
 	health_bar.value = health_component.current_health / max_health
 	# 应用受击闪白材质
 	anim_sprite.material = Global.HIT_MATERIAL

@@ -31,6 +31,8 @@ var dash_direction: Vector2
 var dash_timer: Timer
 ## 记录原始碰撞层，冲刺恢复时还原
 var original_collision_layer: int
+## 击退速度
+var knockback_velocity: Vector2
 
 
 ## 当前法力值
@@ -86,6 +88,12 @@ func _physics_process(_delta: float) -> void:
 		anim_sprite.play("idle")
 
 	velocity = movement
+
+	# 击退：在玩家移动基础上叠加击退速度，逐渐衰减
+	if knockback_velocity.length() > 1.0:
+		velocity += knockback_velocity
+		knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, HURT_CFG.knockback_friction * _delta)
+
 	move_and_slide()
 	rotate_player()
 
@@ -121,9 +129,18 @@ func _on_dash_timer_timeout() -> void:
 	collision_layer = original_collision_layer  # 恢复碰撞层
 
 
-func _on_health_component_on_unit_damaged(amount: float) -> void:
+func _on_health_component_on_unit_damaged(amount: float, direction: Vector2) -> void:
 	Global.trigger_shake(HURT_CFG.shake_intensity, HURT_CFG.shake_duration)
 	EventBus.on_player_health_updated.emit(health_component.current_health, data.max_hp)
+
+	# 击退
+	knockback_velocity = direction * HURT_CFG.knockback_force
+
+	# 受击闪烁
+	anim_sprite.material = Global.HIT_MATERIAL
+	await get_tree().create_timer(HURT_CFG.flash_duration).timeout
+	if is_inside_tree():
+		anim_sprite.material = null
 
 
 

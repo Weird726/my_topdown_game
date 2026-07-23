@@ -1,8 +1,8 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1784722108
+::res://::1784781142
 default_bus_layout.tres::AudioBusLayout::3952334929138591902::1762576035::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::6240231752255984065::1762041381::1762041385::1::::<><><>0<>0<>4b1ec993b36c2b568382a1db7451e578<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-transition.gdshader::Shader::2112564495413463571::1784713836::0::1::::<><><>0<>0<><>::
+transition.gdshader::Shader::2112564495413463571::1784724616::0::1::::<><><>0<>0<><>::
 ::res://addons/::1784530933
 ::res://addons/DampedOscillator/::1784530933
 DampedOscillator.gd::GDScript::2798100319495018494::1762208541::0::1::::<>EditorPlugin<><>0<>1<><>::
@@ -20,7 +20,13 @@ global.gd::GDScript::6748099651126727230::1784715481::0::1::::<>Node<><>0<>0<><>
 music.tscn::PackedScene::7983422092803038404::1762136934::0::1::::<><><>0<>0<><>::uid://dvdn8parrbyvc::::res://Sounds/Bg Music.mp3
 transition.gd::GDScript::452671605912650483::1784532772::0::1::::<>Node<><>0<>0<><>::
 transition.tscn::PackedScene::7235220491205276511::1762062155::0::1::::<><><>0<>0<><>::uid://gpjo2dvdy0q6::::res://Autoloads/transition.gd<>uid://5dlvmwdly1r0::::res://transition.gdshader
-::res://Data/::1784530933
+::res://Data/::1784722432
+::res://Data/GameFeel/::1784722610
+enemy_hit.tres::Resource/GameFeelData::-1::1784722444::0::1::::<><><>0<>0<><>::res://Data/GameFeel/gamefeel_data.gd
+enemy_hurt.tres::Resource/GameFeelData::-1::1784722445::0::1::::<><><>0<>0<><>::res://Data/GameFeel/gamefeel_data.gd
+gamefeel_data.gd::GDScript::3580271559930412082::1784722437::0::1::::GameFeelData<>Resource<><>0<>0<><>::
+player_dash.tres::Resource/GameFeelData::-1::1784722443::0::1::::<><><>0<>0<><>::res://Data/GameFeel/gamefeel_data.gd
+player_hurt.tres::Resource/GameFeelData::-1::1784722442::0::1::::<><><>0<>0<><>::res://Data/GameFeel/gamefeel_data.gd
 ::res://Data/Items/::1784530933
 item_data.gd::GDScript::5728685706119169566::1784532790::0::1::::ItemData<>Resource<><>0<>0<><>::
 item_mana_5.tres::Resource/ItemData::7417957825599309912::1766036001::0::1::::<><><>0<>0<><>::uid://ca38s4prcgtct::::res://Sprites/Items/Item_White3.png<>uid://cnvau72f50q7w::::res://Data/Items/item_data.gd
@@ -33,8 +39,8 @@ item_potion_5.tres::Resource/ItemData::1547428896551478105::1766036375::0::1::::
 item_potion_10.tres::Resource/ItemData::7198117719037204232::1766036375::0::1::::<><><>0<>0<><>::uid://0poobuecm0un::::res://Sprites/Items/Item_White1.png<>uid://cnvau72f50q7w::::res://Data/Items/item_data.gd
 item_speed_boost_5.tres::Resource/ItemData::2907367941692882167::1766036240::0::1::::<><><>0<>0<><>::uid://cd7rp8icve7e7::::res://Sprites/Items/Item_White7.png<>uid://cnvau72f50q7w::::res://Data/Items/item_data.gd
 item_speed_boost_15.tres::Resource/ItemData::6648615078275935460::1766036375::0::1::::<><><>0<>0<><>::uid://cd7rp8icve7e7::::res://Sprites/Items/Item_White7.png<>uid://cnvau72f50q7w::::res://Data/Items/item_data.gd
-::res://Data/Level/::1784720813
-level_01.tres::Resource/LevelData::8972448620749257690::1784720813::0::1::::<><><>0<>0<><>::uid://dgdtmp0q6a55i::::res://Data/Level/level_data.gd<>uid://bj3stmiu8k8cc::::res://Scenes/Enemy/enemy_1.tscn<>uid://cod3thajchqv1::::res://Scenes/Levels/level_01_h_corridor.tscn<>uid://dw02g4pv0xjb5::::res://Scenes/Levels/level_01_room.tscn<>uid://chd47s5xpeial::::res://Scenes/Props/plant_1.tscn<>uid://biyxm7qiu48xp::::res://Scenes/Enemy/enemy_2.tscn<>uid://doam5ghedcsvv::::res://Data/Level/level_store_data.gd<>uid://fbregt8nv0tn::::res://Scenes/Props/plant_2.tscn<>uid://dq36mn12m84os::::res://Scenes/Props/plant_3.tscn<>uid://cfhqwig2b2swp::::res://Scenes/Props/plant_4.tscn<>uid://v46fvvdy276t::::res://Scenes/Levels/level_01_v_corridor.tscn<>uid://cu36qqccxu58k::::res://Data/Items/item_potion_2.tres<>uid://wbt6st8mcskn::::res://Data/Items/item_potion_5.tres<>uid://ddxkxf7asnanw::::res://Data/Items/item_mana_5.tres<>uid://bleya33o8nlgu::::res://Data/Items/item_mana_boost_5.tres<>uid://bvj8o6hkcr7f3::::res://Data/Weapons/Enemy/enemy_burst.tres<>uid://1puy5hglgufk::::res://Data/Weapons/Enemy/enemy_pistol.tres<>uid://dbbaa7vecxo::::res://Data/Weapons/Enemy/enemy_shotgun.tres<>uid://3u83op7lssxo::::res://Scenes/Enemy/enemy_walker_alt.tscn<>uid://bj1jqin2jj36i::::res://Scenes/Enemy/enemy_walker.tscn<>uid://bejvnidtv6jrs::::res://Data/Weapons/weapon_data.gd
+::res://Data/Level/::1784724616
+level_01.tres::Resource/LevelData::8972448620749257690::1784724616::0::1::::<><><>0<>0<><>::uid://dgdtmp0q6a55i::::res://Data/Level/level_data.gd<>uid://bj3stmiu8k8cc::::res://Scenes/Enemy/enemy_1.tscn<>uid://cod3thajchqv1::::res://Scenes/Levels/level_01_h_corridor.tscn<>uid://dw02g4pv0xjb5::::res://Scenes/Levels/level_01_room.tscn<>uid://chd47s5xpeial::::res://Scenes/Props/plant_1.tscn<>uid://biyxm7qiu48xp::::res://Scenes/Enemy/enemy_2.tscn<>uid://doam5ghedcsvv::::res://Data/Level/level_store_data.gd<>uid://fbregt8nv0tn::::res://Scenes/Props/plant_2.tscn<>uid://dq36mn12m84os::::res://Scenes/Props/plant_3.tscn<>uid://cfhqwig2b2swp::::res://Scenes/Props/plant_4.tscn<>uid://v46fvvdy276t::::res://Scenes/Levels/level_01_v_corridor.tscn<>uid://cu36qqccxu58k::::res://Data/Items/item_potion_2.tres<>uid://wbt6st8mcskn::::res://Data/Items/item_potion_5.tres<>uid://ddxkxf7asnanw::::res://Data/Items/item_mana_5.tres<>uid://bleya33o8nlgu::::res://Data/Items/item_mana_boost_5.tres<>uid://bvj8o6hkcr7f3::::res://Data/Weapons/Enemy/enemy_burst.tres<>uid://1puy5hglgufk::::res://Data/Weapons/Enemy/enemy_pistol.tres<>uid://dbbaa7vecxo::::res://Data/Weapons/Enemy/enemy_shotgun.tres<>uid://3u83op7lssxo::::res://Scenes/Enemy/enemy_walker_alt.tscn<>uid://bj1jqin2jj36i::::res://Scenes/Enemy/enemy_walker.tscn<>uid://bejvnidtv6jrs::::res://Data/Weapons/weapon_data.gd
 level_data.gd::GDScript::7587764125797889836::1784719852::0::1::::LevelData<>Resource<><>0<>0<><>::
 level_store_data.gd::GDScript::8142688365881683623::1784532822::0::1::::LevelStoreData<>Resource<><>0<>0<><>::
 ::res://Data/Player/::1784625016
@@ -60,7 +66,7 @@ enemy_pistol.tres::Resource/WeaponData::1857134386610492004::1765867167::0::1:::
 enemy_shotgun.tres::Resource/WeaponData::6255637531007636::1784719274::0::1::::<><><>0<>0<><>::uid://bejvnidtv6jrs::::res://Data/Weapons/weapon_data.gd<>uid://bi4gyh3h6ykxw::::res://Scenes/Bullets/Enemy/bullet_pistol_enemy.tscn<>uid://c8876yfxbaoxl::::res://Sprites/Weapons/Tiles/weapon_pistol.png
 ::res://Docs/::1784713076
 README.md::TextFile::-1::1784622659::0::1::::<><><>0<>0<><>::
-项目进度.md::TextFile::-1::1784721956::0::1::::<><><>0<>0<><>::
+项目进度.md::TextFile::-1::1784722724::0::1::::<><><>0<>0<><>::
 ::res://Docs/P0-操作基础/::1784540687
 01-翻滚与无敌帧设计.md::TextFile::-1::1784711102::0::1::::<><><>0<>0<><>::
 02-GameFeel手感系统设计.md::TextFile::-1::1784539700::0::1::::<><><>0<>0<><>::
@@ -84,11 +90,11 @@ README.md::TextFile::-1::1784622659::0::1::::<><><>0<>0<><>::
 09-赛菲莉娅像素艺术规范.md::TextFile::-1::1784541365::0::1::::<><><>0<>0<><>::
 10-挺进地牢Boss设计规范.md::TextFile::-1::1784541365::0::1::::<><><>0<>0<><>::
 11-装备插件化系统设计方案.md::TextFile::-1::1784541370::0::1::::<><><>0<>0<><>::
-::res://Extra/::1784713836
+::res://Extra/::1784724616
 font_16.tres::LabelSettings::7590816504534563783::1762043956::0::1::::<><><>0<>0<><>::uid://cmkei0r5t77jr::::res://Font/Lilian.ttf
 font_48.tres::LabelSettings::8935938390601026228::1762042236::0::1::::<><><>0<>0<><>::uid://cmkei0r5t77jr::::res://Font/Lilian.ttf
 hit_material.tres::ShaderMaterial::7800929995532815977::1765860469::0::1::::<><><>0<>0<><>::uid://dgtjyhsiriqit::::res://Shaders/hit.gdshader
-level_01_tileset.tres::TileSet::2019470357351720299::1784713836::0::1::::<><><>0<>0<><>::uid://b6i0q5i8rwf7l::::res://Sprites/Tiles/tilemap_packed.png
+level_01_tileset.tres::TileSet::2019470357351720299::1784724616::0::1::::<><><>0<>0<><>::uid://b6i0q5i8rwf7l::::res://Sprites/Tiles/tilemap_packed.png
 ::res://Font/::1784530933
 Comicoro.ttf::FontFile::5983426668108525059::1762041470::1762041470::1::::<><><>0<>0<>d019b76b0315cc23f7477fd677d21319<>res://.godot/imported/Comicoro.ttf-4e33eb1a37996bdc9d9bc5fc0f2a3326.fontdata::
 font_game.png::FontFile::6830074796940968156::1762041470::1762041470::1::::<><><>0<>0<>ae223b2d9cb1d022bfbe98def38095da<>res://.godot/imported/font_game.png-a3950f1798b81b14598e6fecf84f2942.fontdata::
@@ -103,7 +109,7 @@ map_controller.gd::GDScript::8997135801650726057::1784532979::0::1::::MapControl
 bullet_ak_47.tscn::PackedScene::8975819049479520573::1762277486::0::1::::<><><>0<>0<><>::uid://bombkp6p448xf::::res://Scenes/Bullets/bullet_pistol.tscn<>uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png
 bullet_mac_10.tscn::PackedScene::342833674032352785::1762277458::0::1::::<><><>0<>0<><>::uid://bombkp6p448xf::::res://Scenes/Bullets/bullet_pistol.tscn<>uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png
 bullet_mp_5.tscn::PackedScene::2403300599135145302::1762277735::0::1::::<><><>0<>0<><>::uid://bombkp6p448xf::::res://Scenes/Bullets/bullet_pistol.tscn<>uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png
-bullet_pistol.gd::GDScript::3291493329958961530::1784714747::0::1::::Bullet<>Area2D<><>0<>0<><>::
+bullet_pistol.gd::GDScript::3291493329958961530::1784722508::0::1::::Bullet<>Area2D<><>0<>0<><>::
 bullet_pistol.tscn::PackedScene::3393916439066740079::1766081861::0::1::::<><><>0<>0<><>::uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png<>uid://bm5ooc4y3j03w::::res://Scenes/Bullets/bullet_pistol.gd
 bullet_shotgun.tscn::PackedScene::4602926193066852522::1762277521::0::1::::<><><>0<>0<><>::uid://bombkp6p448xf::::res://Scenes/Bullets/bullet_pistol.tscn<>uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png
 bullet_sniper.tscn::PackedScene::6392582309056797358::1762277419::0::1::::<><><>0<>0<><>::uid://bombkp6p448xf::::res://Scenes/Bullets/bullet_pistol.tscn<>uid://62erre4aea2m::::res://Sprites/Weapons/All_Fire_Bullet_Pixel_16x16_00.png
@@ -121,7 +127,7 @@ explosion_effect.gd::GDScript::5879671129558203502::1784533048::0::1::::Explosio
 explosion_effect.tscn::PackedScene::7502277311458380945::1762281993::0::1::::<><><>0<>0<><>::uid://c720xd6qqr0a7::::res://Sprites/Weapons/explosion.png<>uid://cp1flbddd25ve::::res://Scenes/Effects/explosion_effect.gd<>uid://347s7xuvdfnx::::res://Sounds/explosion-a.ogg
 spawn_marker.tscn::PackedScene::5849184463192816668::1765682723::0::1::::<><><>0<>0<><>::uid://l1svgpj2tplr::::res://Sprites/Enemies/Spawn_marker.png<>uid://boxhps6qd6047::::res://Sounds/spawn.ogg
 ::res://Scenes/Enemy/::1784720813
-enemy.gd::GDScript::1897594887566295390::1784720813::0::1::::Enemy<>CharacterBody2D<><>0<>0<><>::
+enemy.gd::GDScript::1897594887566295390::1784722524::0::1::::Enemy<>CharacterBody2D<><>0<>0<><>::
 enemy_1.tscn::PackedScene::3077050333094931498::1784718572::0::1::::<><><>0<>0<><>::uid://dmai3vjk5si8m::::res://Sounds/enemy_hurt_1.ogg<>uid://2bhd02ke3his::::res://Scenes/Enemy/enemy.gd<>uid://dawvmsgg5mc6o::::res://Sprites/Shadow.png<>uid://c4stgcaqqu7as::::res://Sprites/Enemies/Sprites/tile_0003.png<>uid://bmi1eu80faffk::::res://Sprites/Enemies/Sprites/tile_0002.png<>uid://cgvslb1dnigc8::::res://Sprites/Enemies/Sprites/tile_0000.png<>uid://d2gowyxbvkf5g::::res://Sprites/Enemies/Sprites/tile_0001.png<>uid://67edgksddbbd::::res://Scenes/Components/health_component.tscn
 enemy_2.tscn::PackedScene::2998896125110746313::1784718773::0::1::::<><><>0<>0<><>::uid://bj3stmiu8k8cc::::res://Scenes/Enemy/enemy_1.tscn<>uid://cwicgfkojbqyp::::res://Sprites/Enemies/Sprites/tile_0007.png<>uid://b3kayyiuw6y6r::::res://Sprites/Enemies/Sprites/tile_0006.png<>uid://b71ueposlj0wm::::res://Sprites/Enemies/Sprites/tile_0004.png<>uid://dd0lg5al3nqse::::res://Sprites/Enemies/Sprites/tile_0005.png
 enemy_3.tscn::PackedScene::8169906929489987207::1784720813::0::1::::<><><>0<>0<><>::uid://bj3stmiu8k8cc::::res://Scenes/Enemy/enemy_1.tscn<>uid://1puy5hglgufk::::res://Data/Weapons/Enemy/enemy_pistol.tres<>uid://vasb2ne13fd0::::res://Sprites/Enemies/Sprites/tile_0011.png<>uid://b0f87t2su3byt::::res://Sprites/Enemies/Sprites/tile_0010.png<>uid://cs16bhrafjd28::::res://Sprites/Enemies/Sprites/tile_0008.png<>uid://dotdkqrc8qv7q::::res://Sprites/Enemies/Sprites/tile_0009.png<>uid://4fwolrujdsuq::::res://Scenes/Weapons/weapon_controller.tscn
@@ -148,7 +154,7 @@ level_01_room.tscn::PackedScene::8756677675873321100::1766076176::0::1::::<><><>
 level_01_v_corridor.tscn::PackedScene::1535724962612421801::1762579968::0::1::::<><><>0<>0<><>::uid://31im8j2i1ev8::::res://Extra/level_01_tileset.tres
 room.gd::GDScript::6098602297144639873::1784533216::0::1::::LevelRoom<>Node2D<><>0<>0<><>::
 ::res://Scenes/Player/::1784717750
-player.gd::GDScript::782654797229491713::1784714378::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript::782654797229491713::1784722487::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
 player_base.tscn::PackedScene::5608240748295593991::1766081775::0::1::::<><><>0<>0<><>::uid://lfehe7iqk626::::res://Scenes/Player/player.gd<>uid://dawvmsgg5mc6o::::res://Sprites/Shadow.png<>uid://67edgksddbbd::::res://Scenes/Components/health_component.tscn<>uid://4fwolrujdsuq::::res://Scenes/Weapons/weapon_controller.tscn
 player_bunny.tscn::PackedScene::8766756789738289537::1762139335::0::1::::<><><>0<>0<><>::uid://cl5w52buuny68::::res://Scenes/Player/player_base.tscn<>uid://blvkxulqsu6ba::::res://Sprites/Players/tile_0015.png<>uid://ynwnxiutj68m::::res://Data/Player/player_bunny.tres<>uid://d3u1rr67e3yg::::res://Sprites/Players/tile_0012.png<>uid://chs7lvyk6lwth::::res://Sprites/Players/tile_0013.png<>uid://dc2vbymyv8jdx::::res://Sprites/Players/tile_0014.png
 player_cat.tscn::PackedScene::1632697412935289966::1784717750::0::1::::<><><>0<>0<><>::uid://cl5w52buuny68::::res://Scenes/Player/player_base.tscn<>uid://bhxl0srjwmbgv::::res://Sprites/Players/tile_0007.png<>uid://ti5hci2nw4n4::::res://Data/Player/player_cat.tres<>uid://c2onnhy8ivnwm::::res://Sprites/Players/tile_0004.png<>uid://daftprnlwmrij::::res://Sprites/Players/tile_0005.png<>uid://bj5v2dmr0ecwv::::res://Sprites/Players/tile_0006.png
@@ -197,10 +203,10 @@ weapon_range_pistol.tscn::PackedScene::3839441005323127585::1762275327::0::1::::
 weapon_range_shotgun.tscn::PackedScene::2320561874499633834::1762193339::0::1::::<><><>0<>0<><>::uid://c5q4vtnhqbwpd::::res://Scenes/Weapons/Range/weapon_range_base.tscn<>uid://bbv84wvnnbldm::::res://Sprites/Weapons/Tiles/tile_0007.png
 weapon_range_sniper.tscn::PackedScene::2537078945627655641::1762193322::0::1::::<><><>0<>0<><>::uid://c5q4vtnhqbwpd::::res://Scenes/Weapons/Range/weapon_range_base.tscn<>uid://b3162fce4jytf::::res://Sprites/Weapons/Tiles/tile_0003.png
 weapon_range_uzi.tscn::PackedScene::1559826502137607404::1762200874::0::1::::<><><>0<>0<><>::uid://c5q4vtnhqbwpd::::res://Scenes/Weapons/Range/weapon_range_base.tscn<>uid://cu56gg1a8h2ot::::res://Data/Weapons/weapon_uzi.tres<>uid://dhmowywd5bkl7::::res://Sprites/Weapons/Tiles/tile_0002.png
-::res://Shaders/::1784713836
-background.gdshader::Shader::3566923227754288996::1784713836::0::1::::<><><>0<>0<><>::
-hit.gdshader::Shader::7620207998079713715::1784713836::0::1::::<><><>0<>0<><>::
-vignette.gdshader::Shader::9069445526415455978::1784713836::0::1::::<><><>0<>0<><>::
+::res://Shaders/::1784724616
+background.gdshader::Shader::3566923227754288996::1784724616::0::1::::<><><>0<>0<><>::
+hit.gdshader::Shader::7620207998079713715::1784724616::0::1::::<><><>0<>0<><>::
+vignette.gdshader::Shader::9069445526415455978::1784724616::0::1::::<><><>0<>0<><>::
 ::res://Sounds/::1784530934
 Bg Music.mp3::AudioStreamMP3::8640269941490428004::1762041468::1762041470::1::::<><><>0<>0<>32b90c6afe0e9307692459d47f84857e<>res://.godot/imported/Bg Music.mp3-4059ed292d78b379f7e9007d991582af.mp3str::
 button_hover.wav::AudioStreamWAV::7982270706055900154::1762041468::1762041471::1::::<><><>0<>0<>b4c6253388d60aec3ccb42f5b37c7065<>res://.godot/imported/button_hover.wav-da75df7f7aaf232e9ee2575861e348bd.sample::

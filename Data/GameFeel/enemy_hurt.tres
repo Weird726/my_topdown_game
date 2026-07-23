@@ -5,3 +5,5 @@
 [resource]
 script = ExtResource("1_pgrr0")
 flash_duration = 0.15
+knockback_force = 0
+knockback_friction = 0

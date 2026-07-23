@@ -29,7 +29,8 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body is Enemy or body is Player:
 		Global.create_damage_text(data.damage, body.global_position)
-		body.health_component.take_damage(data.damage)
+		var hit_dir = (body.global_position - global_position).normalized()
+		body.health_component.take_damage(data.damage, hit_dir)
 		if body is Enemy:
 			Global.trigger_shake(ENEMY_HIT_CFG.shake_intensity, ENEMY_HIT_CFG.shake_duration)
 			Global.trigger_hitstop(ENEMY_HIT_CFG.hitstop_duration)

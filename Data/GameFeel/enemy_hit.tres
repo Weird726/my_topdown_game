@@ -7,3 +7,5 @@ script = ExtResource("1_pgrr0")
 shake_intensity = 4.0
 shake_duration = 0.2
 hitstop_duration = 0.05
+knockback_force = 0
+knockback_friction = 0

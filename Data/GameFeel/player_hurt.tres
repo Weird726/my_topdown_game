@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="GameFeelData" format=3]
+[gd_resource type="Resource" script_class="GameFeelData" format=3 uid="uid://byx21l6dcwros"]
 
-[ext_resource type="Script" uid="" path="res://Data/GameFeel/gamefeel_data.gd" id="1_pgrr0"]
+[ext_resource type="Script" uid="uid://braksxh4dmnpq" path="res://Data/GameFeel/gamefeel_data.gd" id="1_pgrr0"]
 
 [resource]
 script = ExtResource("1_pgrr0")

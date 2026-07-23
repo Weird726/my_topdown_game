@@ -7,3 +7,5 @@ class_name GameFeelData
 @export var flash_duration: float = 0.15
 @export var dash_speed: float = 600.0
 @export var dash_duration: float = 0.15
+@export var knockback_force: float = 300.0
+@export var knockback_friction: float = 600.0

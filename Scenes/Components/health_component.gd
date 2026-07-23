@@ -7,8 +7,8 @@
 extends Node2D
 class_name HealthComponent
 
-## 实体受伤时发射，携带伤害数值
-signal on_unit_damaged(amount: float)
+## 实体受伤时发射，携带伤害数值和击退方向
+signal on_unit_damaged(amount: float, direction: Vector2)
 ## 实体被治疗时发射，携带治疗数值
 signal on_unit_healed(amount: float)
 ## 实体死亡时发射
@@ -26,12 +26,12 @@ func init_health(value: float) -> void:
 	current_health = value
 	max_health = value
 
-## 受到伤害，减少生命值；若生命值归零则触发死亡
-func take_damage(value: float) -> void:
+## 受到伤害，减少生命值；direction 为伤害来源方向（用于击退）
+func take_damage(value: float, direction: Vector2 = Vector2.ZERO) -> void:
 	if invulnerable or current_health <= 0:
 		return
 	current_health -= value
-	on_unit_damaged.emit(value)
+	on_unit_damaged.emit(value, direction)
 		
 	if current_health <= 0:
 		die()
