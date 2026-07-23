@@ -9,3 +9,6 @@ res://Scenes/Arena/arena.gd
 res://Scenes/Player/player_base.tscn
 res://Scenes/Player/weapon_controller.gd
 res://Scenes/Weapons/Range/weapon_range.gd
+res://Scenes/Enemy/enemy.gd
+res://Scenes/Player/player.gd
+res://Scenes/Components/health_component.gd
