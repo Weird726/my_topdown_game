@@ -18,8 +18,6 @@ var weapon_slots: Array[WeaponData]
 var current_index: int = 0
 ## 最大武器携带数
 @export var max_slots := 4
-## 是否为玩家武器（控制翻转逻辑，玩家武器在目标左侧时垂直翻转）
-@export var is_player_weapon: bool = false
 
 ## 切换武器时发射，携带新武器的索引
 signal weapon_changed(index: int)
@@ -82,9 +80,8 @@ func rotate_weapon() -> void:
 	# 使用 pivot 节点的 look_at 实现武器旋转
 	currrent_weapon.pivot.look_at(target_pos)
 
-	# 玩家武器在目标在左侧时垂直翻转（EtG 式翻握）
-	if is_player_weapon:
-		if target_pos.x < currrent_weapon.global_position.x:
-			currrent_weapon.pivot.scale.y = -abs(currrent_weapon.pivot.scale.y)
-		else:
-			currrent_weapon.pivot.scale.y = abs(currrent_weapon.pivot.scale.y)
+	# 目标在左侧时垂直翻转枪身（保持枪管朝目标，避免枪身倒置）
+	if target_pos.x < currrent_weapon.global_position.x:
+		currrent_weapon.pivot.scale.y = -abs(currrent_weapon.pivot.scale.y)
+	else:
+		currrent_weapon.pivot.scale.y = abs(currrent_weapon.pivot.scale.y)

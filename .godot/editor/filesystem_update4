@@ -6,3 +6,6 @@ res://Data/Level/level_01.tres
 res://Shaders/vignette.gdshader
 res://Shaders/background.gdshader
 res://Scenes/Arena/arena.gd
+res://Scenes/Player/player_base.tscn
+res://Scenes/Player/weapon_controller.gd
+res://Scenes/Weapons/Range/weapon_range.gd
