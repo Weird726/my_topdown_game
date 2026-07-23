@@ -35,6 +35,7 @@ unique_name_in_owner = true
 [node name="HealthComponent" parent="." unique_id=1027223520 instance=ExtResource("3_isex5")]
 
 [node name="WeaponController" parent="." unique_id=226726810 instance=ExtResource("4_l7qia")]
+is_player_weapon = true
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2002213114]
 color = Color(1, 1, 1, 0.50980395)
