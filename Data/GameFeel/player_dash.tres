@@ -1,10 +1,8 @@
-[gd_resource type="Resource" script_class="GameFeelData" format=3]
+[gd_resource type="Resource" script_class="GameFeelData" format=3 uid="uid://clx086qtv8y36"]
 
-[ext_resource type="Script" uid="" path="res://Data/GameFeel/gamefeel_data.gd" id="1_pgrr0"]
+[ext_resource type="Script" uid="uid://braksxh4dmnpq" path="res://Data/GameFeel/gamefeel_data.gd" id="1_pgrr0"]
 
 [resource]
 script = ExtResource("1_pgrr0")
-dash_speed = 600.0
-dash_duration = 0.15
-knockback_force = 0
-knockback_friction = 0
+dash_speed = 300.0
+dash_duration = 0.17

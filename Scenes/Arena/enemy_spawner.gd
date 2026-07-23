@@ -58,10 +58,33 @@ func spawn_enemies(data: LevelData, room: LevelRoom) -> void:
 		enemy.global_position = spawn_global_pos
 		enemies.append(enemy)
 
+## 用于掉落拾取物的道具 ID 池
+const DROP_POOL: Array[String] = ["pierce", "bounce"]
+
 ## 敌人死亡回调：递减计数器，当所有敌人被消灭时发射房间清除信号
 func _on_enemy_die() -> void:
 	enemies_killed -= 1
 	if enemies_killed <= 0:
 		EventBus.on_room_cleared.emit()  # 通知竞技场房间已清除
+		call_deferred("_spawn_pickup")
 		enemies.clear()
 		enemies_killed = 0
+
+## 在房间中心附近生成一个拾取物
+func _spawn_pickup() -> void:
+	if DROP_POOL.is_empty():
+		return
+	var room = arena.current_room
+	if not room or not room.is_inside_tree():
+		return
+	var pickup_scene = preload("res://Scenes/Items/pickup_item.tscn")
+	var item_id = DROP_POOL.pick_random()
+	var item_data_path = "res://Data/Items/item_%s_1.tres" % item_id
+	var item_data = load(item_data_path) as ItemData
+	if not item_data:
+		return
+	var pickup = pickup_scene.instantiate()
+	var room_center = room.player_spawn_pos.global_position
+	pickup.setup(item_id, item_data.icon)
+	pickup.global_position = room_center + Vector2(randi_range(-20, 20), randi_range(-20, 20))
+	get_parent().add_child(pickup)

@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://ccab6or5n1nai" path="res://Sprites/Players/tile_0000.png" id="1_ct6l2"]
 [ext_resource type="Script" uid="uid://cj1i1pxmagq0k" path="res://Data/Player/player_data.gd" id="1_wn0e5"]
+[ext_resource type="Script" uid="uid://bejvnidtv6jrs" path="res://Data/Weapons/weapon_data.gd" id="3_vtfp1"]
 
 [resource]
 script = ExtResource("1_wn0e5")
 icon = ExtResource("1_ct6l2")
 id = "Dog"
+move_speed = 180.0
 magic = 200.0
 metadata/_custom_type_script = "uid://cj1i1pxmagq0k"

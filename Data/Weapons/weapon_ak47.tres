@@ -12,6 +12,7 @@ damage = 1.0
 cooldown = 0.4
 mana_cost = 1.0
 spread = 7.0
+magnetism_angle = 8.0
 bullet_scene = ExtResource("1_xkr7o")
 description = "Powerful assault rifle, good damage, medium recoil."
 metadata/_custom_type_script = "uid://bejvnidtv6jrs"

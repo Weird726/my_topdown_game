@@ -43,8 +43,9 @@ func die() -> void:
 
 ## 治疗实体，恢复生命值（不超过最大值）
 func heal(value: float) -> void:
-	if current_health >= max_health:
-		return
-	
+	var old = current_health
 	current_health = min(max_health, current_health + value)
-	on_unit_healed.emit(value)
+	if current_health > old:
+		on_unit_healed.emit(value)
+	else:
+		on_unit_healed.emit(0)

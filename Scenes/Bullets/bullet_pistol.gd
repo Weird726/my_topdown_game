@@ -1,32 +1,52 @@
-# =============================================================================
-# 子弹基类 (Bullet)
-# =============================================================================
-# 作为 Area2D 子类，是所有子弹的通用实现。
-# 子弹沿本地 X 轴方向直线移动，碰到物体后造成伤害并自我销毁。
-# 通过 WeaponRange 实例化并设置初始参数。
-# =============================================================================
 extends Area2D
 class_name Bullet
 
 const ENEMY_HIT_CFG = preload("res://Data/GameFeel/enemy_hit.tres")
 
-## 武器数据引用，包含伤害、速度等参数
 var data: WeaponData
+var modifiers: Array[BulletModifier] = []
+var hit_enemies: Array[Node] = []
+var hit_count: int = 0
 
-## 初始化子弹，设置武器数据
 func setup(data: WeaponData) -> void:
 	self.data = data
 
+func add_modifier(mod: BulletModifier) -> void:
+	modifiers.append(mod)
+	add_child(mod)
+
 func _process(delta: float) -> void:
 	if not data: return
-	# 沿本地 X 轴方向移动（子弹发射方向由旋转决定）
+	for m in modifiers:
+		m.on_tick(self, delta)
 	move_local_x(data.bullet_speed * delta)
 
-## 碰撞检测回调：碰到物体时创建特效并造成伤害
 func _on_body_entered(body: Node2D) -> void:
-	# 创建爆炸特效
+	var handled := false
+	for m in modifiers:
+		if m.on_hit(self, body):
+			handled = true
+	if not handled:
+		_default_hit(body)
+		queue_free()
+		return
+	if _all_modifiers_done():
+		queue_free()
+
+func _all_modifiers_done() -> bool:
+	for m in modifiers:
+		if not m.is_done():
+			return false
+	return true
+
+func _default_hit(body: Node2D) -> void:
+	apply_hit(body)
+	if body is Chest:
+		body.queue_free()
+
+func apply_hit(body: Node2D) -> void:
+	hit_count += 1
 	Global.create_explosion(global_position)
-	
 	if body is Enemy or body is Player:
 		Global.create_damage_text(data.damage, body.global_position)
 		var hit_dir = (body.global_position - global_position).normalized()
@@ -34,7 +54,3 @@ func _on_body_entered(body: Node2D) -> void:
 		if body is Enemy:
 			Global.trigger_shake(ENEMY_HIT_CFG.shake_intensity, ENEMY_HIT_CFG.shake_duration)
 			Global.trigger_hitstop(ENEMY_HIT_CFG.hitstop_duration)
-	elif body is Chest:
-		body.queue_free()
-	# 子弹碰撞后立即销毁
-	queue_free()

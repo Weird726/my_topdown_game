@@ -48,19 +48,29 @@ var current_sub_level: int = 1
 ## 当前关卡的数据配置引用
 var level_data: LevelData
 
+## 击杀计数（用于死亡画面统计）
+var _kill_count: int = 0
+
 func _ready() -> void:
-	# 切换为竞技场专用光标
+	# 每局开始重置被动道具累积
+	PlayerStats.reset()
+	# 切换为竞技场专用光标，隐藏系统鼠标
 	Cursor.sprite.texture = arena_cursor
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	# 连接事件总线信号，监听游戏事件
 	EventBus.on_player_health_updated.connect(_on_player_health_updated)
 	EventBus.on_player_room_entered.connect(_on_player_room_entered)
 	EventBus.on_room_cleared.connect(_on_room_cleared)
 	EventBus.on_coin_picked.connect(_on_coin_picked)
 	EventBus.on_portal_reached.connect(_on_portal_reached)
+	EventBus.on_player_died.connect(_on_player_died)
+	EventBus.on_enemy_die.connect(_on_enemy_die)
 
 	# 初始化第一关并生成地图
 	level_data = levels[0]
 	generate_dungeon()
+	await get_tree().process_frame
+	_spawn_player()
 	
 	# 等待 0.5 秒后显示关卡标题动画
 	await get_tree().create_timer(0.5).timeout
@@ -79,18 +89,17 @@ func _input(event: InputEvent) -> void:
 		current_room.unlock_room()
 		current_room.is_cleared = true
 
-## 生成整个关卡地图：清理旧数据 -> 生成布局 -> 创建房间 -> 创建走廊 -> 生成玩家
+## 生成整个关卡地图：清理旧数据 -> 生成布局 -> 创建房间 -> 创建走廊
 func generate_dungeon() -> void:
+	# 把玩家移到屏幕外，防止新房间创建时误触 body_entered
+	if is_instance_valid(player):
+		player.global_position = Vector2(-10000, -10000)
+	
 	# 清理旧的地牢子节点
 	for child in dungeon.get_children():
 		child.queue_free()
 	
 	await get_tree().process_frame
-	
-	# 清理旧的玩家实例
-	if player:
-		player.queue_free()
-		Global.player_ref = null
 	
 	# 重置小地图
 	map_controller.reset()
@@ -108,7 +117,6 @@ func generate_dungeon() -> void:
 	select_special_rooms()    # 确定起点、终点、商店位置
 	create_rooms()            # 实例化房间节点
 	create_corridors()        # 实例化走廊节点
-	load_game_selection()     # 生成玩家并装备武器
 	
 	# 将起始房间标记为已清除（不生成敌人）
 	var first_room: LevelRoom = grid[Vector2i.ZERO]
@@ -240,8 +248,8 @@ func find_farthest_room() -> Vector2i:
 			farthest_room_coord = room_coord
 	return farthest_room_coord
 
-## 根据玩家选择的角色/武器生成玩家实例，放置在起始房间
-func load_game_selection() -> void:
+## 首次生成玩家实例并装备武器
+func _spawn_player() -> void:
 	if not Global.selected_player or not Global.selected_weapon:
 		return
 	player = Global.get_player().instantiate()
@@ -249,8 +257,17 @@ func load_game_selection() -> void:
 	var spawn_pos: Marker2D = first_room.player_spawn_pos
 	add_child(player)
 	player.global_position = spawn_pos.global_position
-	player.weapon_controller.setup_from_data([Global.selected_weapon])  # 用选中的武器初始化槽位
-	Global.player_ref = player  # 更新全局玩家引用
+	player.weapon_controller.setup_from_data([Global.selected_weapon])
+	Global.player_ref = player
+
+## 跨层时仅移动玩家位置，不重建（保留血量/道具）
+func _reposition_player() -> void:
+	if not player:
+		_spawn_player()
+		return
+	var first_room: LevelRoom = grid[Vector2i.ZERO]
+	var spawn_pos: Marker2D = first_room.player_spawn_pos
+	player.global_position = spawn_pos.global_position
 
 ## 根据房间实例反查其在网格中的坐标
 ## 返回: 对应的 Vector2i 坐标，未找到则返回 Vector2i.MAX
@@ -316,6 +333,69 @@ func _on_portal_reached() -> void:
 			Transition.transition_to("res://Scenes/UI/main_menu.tscn")
 			return
 	
-	# 播放淡入转场，然后显示关卡标题
+	await get_tree().process_frame
+	_reposition_player()
 	await Transition.show_transition_out().finished
 	show_level_title()
+
+## 玩家死亡回调：显示死亡画面
+func _on_player_died() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_create_death_screen()
+
+## 敌人死亡计数
+func _on_enemy_die() -> void:
+	_kill_count += 1
+
+## 创建死亡画面 UI
+func _create_death_screen() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "DeathScreen"
+	add_child(layer)
+
+	var overlay := ColorRect.new()
+	overlay.color = Color(0, 0, 0, 0.7)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(overlay)
+
+	var title := Label.new()
+	title.text = "你死了"
+	title.add_theme_font_size_override("font_size", 48)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.size = Vector2(200, 60)
+	title.position = Vector2(220, 60)
+	layer.add_child(title)
+
+	var stats := Label.new()
+	stats.text = "到达第 %d 层 · 击杀 %d 个敌人" % [current_level_index + 1, _kill_count]
+	stats.add_theme_font_size_override("font_size", 20)
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stats.size = Vector2(300, 30)
+	stats.position = Vector2(170, 130)
+	layer.add_child(stats)
+
+	var btn_restart := Button.new()
+	btn_restart.text = "重新开始"
+	btn_restart.size = Vector2(120, 30)
+	btn_restart.position = Vector2(260, 200)
+	btn_restart.pressed.connect(_restart_game)
+	layer.add_child(btn_restart)
+
+	var btn_menu := Button.new()
+	btn_menu.text = "返回主菜单"
+	btn_menu.size = Vector2(120, 30)
+	btn_menu.position = Vector2(260, 240)
+	btn_menu.pressed.connect(_back_to_menu)
+	layer.add_child(btn_menu)
+
+## 重新开始游戏
+func _restart_game() -> void:
+	Global.coins = 50
+	PlayerStats.reset()
+	get_tree().reload_current_scene()
+
+## 返回主菜单
+func _back_to_menu() -> void:
+	Global.coins = 50
+	PlayerStats.reset()
+	Transition.transition_to("res://Scenes/UI/main_menu.tscn")

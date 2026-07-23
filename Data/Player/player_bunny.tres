@@ -2,12 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://d3u1rr67e3yg" path="res://Sprites/Players/tile_0012.png" id="1_fd2fu"]
 [ext_resource type="Script" uid="uid://cj1i1pxmagq0k" path="res://Data/Player/player_data.gd" id="2_myn0i"]
+[ext_resource type="Script" uid="uid://bejvnidtv6jrs" path="res://Data/Weapons/weapon_data.gd" id="3_myn0i"]
 
 [resource]
 script = ExtResource("2_myn0i")
 icon = ExtResource("1_fd2fu")
 id = "Bunny"
 max_hp = 10.0
-move_speed = 300.0
+move_speed = 180.0
 magic = 1000.0
 metadata/_custom_type_script = "uid://cj1i1pxmagq0k"

@@ -22,6 +22,8 @@ class_name WeaponData
 @export var spread: float
 ## 子弹飞行速度（像素/秒）
 @export var bullet_speed: float
+## 子弹磁吸角度（度），0=关闭。发射时若瞄准方向 ±角度内有敌人，子弹会轻微修正方向
+@export var magnetism_angle := 0.0
 ## 每次射击发射的子弹数量（散弹/连射用）
 @export var projectiles_count: int = 1
 ## 子弹场景，用于实例化发射的子弹节点
@@ -32,3 +34,5 @@ class_name WeaponData
 @export var max_ammo := -1
 ## 当前弹药数（仅 max_ammo > 0 时有效）
 var current_ammo: int
+## 子弹穿透次数（0=不穿透，1=穿1个敌人后消失，-1=无限穿透）
+@export var pierce_count: int = 0

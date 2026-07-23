@@ -13,6 +13,7 @@ cooldown = 0.22
 mana_cost = 0.8
 spread = 5.0
 bullet_speed = 280.0
+magnetism_angle = 12.0
 bullet_scene = ExtResource("1_xgk74")
 description = "Balanced SMG, accurate, good for short range fights."
 metadata/_custom_type_script = "uid://bejvnidtv6jrs"

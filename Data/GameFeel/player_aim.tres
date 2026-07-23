@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GameFeelData" format=3 uid="uid://vyv3livau33b"]
+
+[ext_resource type="Script" uid="uid://braksxh4dmnpq" path="res://Data/GameFeel/gamefeel_data.gd" id="1_pgrr0"]
+
+[resource]
+script = ExtResource("1_pgrr0")
+snap_radius = 30.0
+snap_strength = 0.3

@@ -13,6 +13,7 @@ cooldown = 0.15
 mana_cost = 0.7
 spread = 7.0
 bullet_speed = 300.0
+magnetism_angle = 18.0
 bullet_scene = ExtResource("1_44vtb")
 description = "Small SMG, very fast fire rate, low damage per bullet."
 metadata/_custom_type_script = "uid://bejvnidtv6jrs"

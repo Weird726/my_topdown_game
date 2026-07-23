@@ -52,6 +52,7 @@ var parent_room: LevelRoom
 var enemy_state: EnemyStates
 
 func _ready() -> void:
+	add_to_group("enemy")
 	health_bar.value = 1.0
 	health_component.init_health(max_health)
 	

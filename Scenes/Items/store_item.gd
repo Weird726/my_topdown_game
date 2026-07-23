@@ -41,6 +41,12 @@ func buy_item() -> void:
 	
 	match data.id:
 		"Potion":
+			var hp = Global.player_ref.health_component.current_health
+			var max_hp = Global.player_ref.health_component.max_health
+			print("[商店] 当前血量 %.0f/%.0f" % [hp, max_hp])
+			if hp >= max_hp:
+				print("[商店] 血量已满，无法使用药水")
+				return
 			var old_hp = Global.player_ref.health_component.current_health
 			Global.player_ref.health_component.heal(data.value)
 			print("治疗: %d → %d（恢复 %d）" % [old_hp, Global.player_ref.health_component.current_health, data.value])

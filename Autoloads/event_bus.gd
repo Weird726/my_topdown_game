@@ -20,3 +20,6 @@ signal on_room_cleared
 
 ## 玩家拾取金币时发射，用于播放音效等反馈
 signal on_coin_picked
+
+## 玩家死亡时发射，用于显示死亡画面
+signal on_player_died

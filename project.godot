@@ -23,6 +23,7 @@ Music="*res://Autoloads/music.tscn"
 EventBus="*res://Autoloads/event_bus.gd"
 Cursor="*res://Autoloads/cursor.tscn"
 DampedOscillator="*uid://bkqabubjo4g5a"
+PlayerStats="*res://Autoloads/player_stats.gd"
 
 [display]
 
