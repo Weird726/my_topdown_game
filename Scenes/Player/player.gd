@@ -62,11 +62,11 @@ func _process(delta: float) -> void:
 	weapon_controller.rotate_weapon()
 
 	cooldown -= delta
-	if Input.is_action_pressed("shoot") and current_mana >= weapon_controller.currrent_weapon.data.mana_cost:
+	if Input.is_action_pressed("shoot") and current_mana >= weapon_controller.current_weapon.data.mana_cost:
 		if cooldown <= 0:
-			weapon_controller.currrent_weapon.use_weapon()
-			cooldown = weapon_controller.currrent_weapon.data.cooldown
-			use_mana(weapon_controller.currrent_weapon.data.mana_cost)
+			weapon_controller.current_weapon.use_weapon()
+			cooldown = weapon_controller.current_weapon.data.cooldown
+			use_mana(weapon_controller.current_weapon.data.mana_cost)
 
 
 func _physics_process(_delta: float) -> void:

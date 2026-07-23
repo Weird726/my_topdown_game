@@ -43,6 +43,8 @@ var can_move: bool = true
 var is_killed: bool
 ## 攻击冷却计时器
 var cooldown: float
+## Walker 攻击状态持续时间（秒）
+var attack_cooldown: float
 
 ## 所属房间引用
 var parent_room: LevelRoom
@@ -67,7 +69,7 @@ func _process(delta: float) -> void:
 	if enemy_state == EnemyStates.ATTACKING:
 		manage_weapon(delta)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not Global.player_ref: return
 	if not can_move: return
 	
@@ -76,7 +78,7 @@ func _physics_process(_delta: float) -> void:
 		"Chase":
 			run_enemy_chase()
 		"Walker":
-			run_enemy_walker()
+			run_enemy_walker(delta)
 
 ## 追击型敌人 AI：直接朝玩家方向移动，并与其他敌人保持距离（避碰）
 func run_enemy_chase() -> void:
@@ -90,7 +92,7 @@ func run_enemy_chase() -> void:
 	move_and_slide()
 
 ## 行走射击兵 AI：朝玩家走 → 到射程停 → 射 → 继续走
-func run_enemy_walker() -> void:
+func run_enemy_walker(delta: float) -> void:
 	match enemy_state:
 		EnemyStates.MOVING:
 			# 朝玩家移动
@@ -101,13 +103,15 @@ func run_enemy_walker() -> void:
 			if global_position.distance_to(Global.player_ref.global_position) < shoot_range:
 				velocity = Vector2.ZERO
 				enemy_state = EnemyStates.ATTACKING
+				attack_cooldown = 1.0  # 射击持续 1 秒
 		
 		EnemyStates.ATTACKING:
-			# 停下射击，1 秒后继续走
+			# 停下射击，delta 递减计时
 			velocity = Vector2.ZERO
 			move_and_slide()
-			await get_tree().create_timer(1.0).timeout
-			enemy_state = EnemyStates.MOVING
+			attack_cooldown -= delta
+			if attack_cooldown <= 0:
+				enemy_state = EnemyStates.MOVING
 
 ## 武器管理：旋转武器朝向玩家，并在冷却结束后射击
 func manage_weapon(delta: float) -> void:
@@ -119,8 +123,8 @@ func manage_weapon(delta: float) -> void:
 	# 冷却计时递减
 	cooldown -= delta
 	if cooldown <= 0:
-		weapon_controller.currrent_weapon.use_weapon()  # 发射武器
-		cooldown = weapon_controller.currrent_weapon.data.cooldown  # 重置冷却
+		weapon_controller.current_weapon.use_weapon()  # 发射武器
+		cooldown = weapon_controller.current_weapon.data.cooldown  # 重置冷却
 
 ## 根据玩家位置翻转精灵方向（面向玩家）
 func rotate_enemy() -> void:

@@ -8,7 +8,7 @@ extends Node2D
 class_name WeaponController
 
 ## 当前装备的武器实例引用
-var currrent_weapon: Weapon
+var current_weapon: Weapon
 ## 武器瞄准的目标位置（通常为鼠标位置或玩家位置）
 var target_pos: Vector2
 
@@ -35,8 +35,8 @@ func equip_weapon(data: WeaponData) -> void:
 	var weapon_scene = Global.all_weapons[data.weapon_name]
 	var weapon: Weapon = weapon_scene.instantiate()
 	weapon.global_position.y = -8  # 设置武器偏移（对齐玩家手部位置）
-	currrent_weapon = weapon
-	currrent_weapon.data = data
+	current_weapon = weapon
+	current_weapon.data = data
 	add_child(weapon)
 
 ## 切换到指定索引的武器
@@ -46,8 +46,8 @@ func switch_to(index: int) -> void:
 	if index == current_index:
 		return
 	current_index = index
-	if currrent_weapon:
-		currrent_weapon.queue_free()
+	if current_weapon:
+		current_weapon.queue_free()
 	equip_weapon(weapon_slots[current_index])
 	weapon_changed.emit(current_index)
 
@@ -74,14 +74,14 @@ func add_weapon(data: WeaponData) -> bool:
 
 ## 旋转武器使其瞄准目标位置
 func rotate_weapon() -> void:
-	if not currrent_weapon:
+	if not current_weapon:
 		return
 	
 	# 使用 pivot 节点的 look_at 实现武器旋转
-	currrent_weapon.pivot.look_at(target_pos)
+	current_weapon.pivot.look_at(target_pos)
 
 	# 目标在左侧时垂直翻转枪身（保持枪管朝目标，避免枪身倒置）
-	if target_pos.x < currrent_weapon.global_position.x:
-		currrent_weapon.pivot.scale.y = -abs(currrent_weapon.pivot.scale.y)
+	if target_pos.x < current_weapon.global_position.x:
+		current_weapon.pivot.scale.y = -abs(current_weapon.pivot.scale.y)
 	else:
-		currrent_weapon.pivot.scale.y = abs(currrent_weapon.pivot.scale.y)
+		current_weapon.pivot.scale.y = abs(current_weapon.pivot.scale.y)
